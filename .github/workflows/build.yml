@@ -6,6 +6,7 @@ on:
     paths:
       - '.dockerignore'
       - '.github/workflows/build.yml'
+      - '.github/workflows/deploy.yml'
       - 'Dockerfile'
       - 'entrypoint.sh'
       - 'go.mod'

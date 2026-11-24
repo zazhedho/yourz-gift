@@ -193,6 +193,23 @@ jobs:
               exit 1
             fi
           done
+          if [[ "$4" == oci-arm64 ]]; then
+            ready=false
+            for attempt in {1..30}; do
+              if curl --noproxy '*' -fsS --max-time 5 -o /dev/null --resolve gift.imyourz.com:443:127.0.0.1 https://gift.imyourz.com/ && \
+                 curl --noproxy '*' -fsS --max-time 5 -o /dev/null --resolve apigift.imyourz.com:443:127.0.0.1 https://apigift.imyourz.com/healthcheck && \
+                 curl --noproxy '*' -fsS --max-time 10 -o /dev/null --resolve apigift.imyourz.com:443:127.0.0.1 https://apigift.imyourz.com/api/user/register/status; then
+                ready=true
+                break
+              fi
+              sleep 2
+            done
+            if [[ "$ready" != true ]]; then
+              echo 'HTTPS or API health check failed.'
+              exit 1
+            fi
+            echo 'Frontend HTTPS, API health, and registration status checks passed.'
+          fi
           # Every deploy pulls a SHA-tagged image, so old ones pile up on the host. Keep the
           # running image and the newest other one (a rollback copy) and untag the rest of
           # this repository's images. Housekeeping only: it never fails the deploy (set -e is
