@@ -1,0 +1,42 @@
+services:
+  backend:
+    image: ghcr.io/zazhedho/gift-backend:latest
+    container_name: gift-backend
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:8082:8081"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    environment:
+      - TZ=Asia/Jakarta
+    volumes:
+      - /var/log/apps/gift-backend:/var/log/gift-backend
+
+  frontend:
+    image: ghcr.io/zazhedho/gift-frontend:latest
+    container_name: gift-frontend
+    ports:
+      - "127.0.0.1:3002:80"
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    environment:
+      - VITE_API_URL=${VITE_API_URL}
+      - VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
+      - VITE_TURNSTILE_SITE_KEY=${VITE_TURNSTILE_SITE_KEY}
+      - TZ=Asia/Jakarta
+    volumes:
+      - ./frontend-runtime/entrypoint.sh:/custom-entrypoint.sh:ro
+      - /var/log/apps/gift-frontend:/var/log/nginx
+    entrypoint: ["/custom-entrypoint.sh"]
+    command: ["nginx", "-g", "daemon off;"]
