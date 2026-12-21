@@ -81,7 +81,7 @@ const GiftItemForm = () => {
   const reserved = Math.max(0, (stateItem?.quantity ?? 0) - (stateItem?.quantity_remaining ?? stateItem?.quantity ?? 0))
 
   const setVisibility = (value) => {
-    setForm((current) => (value === 'archived' ? { ...current, is_archived: true } : { ...current, is_active: true, is_archived: false }))
+    setForm((current) => (value === 'archived' ? { ...current, is_archived: true } : { ...current, is_active: value === 'visible', is_archived: false }))
   }
 
   return (
@@ -187,6 +187,11 @@ const GiftItemForm = () => {
                     <strong>Shown to guests</strong>
                     <span>Guests can see and reserve it.</span>
                   </label>
+                  <label className={`gift-visibility-option${!form.is_active && !form.is_archived ? ' is-selected' : ''}`}>
+                    <input checked={!form.is_active && !form.is_archived} className="sr-only" name="visibility" onChange={() => setVisibility('hidden')} type="radio" />
+                    <strong>Hidden</strong>
+                    <span>Stays on your list, out of guest view.</span>
+                  </label>
                   <label className={`gift-visibility-option${form.is_archived ? ' is-selected' : ''}`}>
                     <input checked={!!form.is_archived} className="sr-only" name="visibility" onChange={() => setVisibility('archived')} type="radio" />
                     <strong>Archived</strong>
@@ -212,7 +217,7 @@ const GiftItemForm = () => {
                 quantity_remaining: Math.max(0, Number(form.quantity || 0) - reserved),
               }}
             />
-            <p className="gift-item-preview__note">{guestVisible ? 'This is how your gift will look on the list.' : 'Archived gifts stay out of the guest list.'}</p>
+            <p className="gift-item-preview__note">{guestVisible ? 'This is how your gift will look on the list.' : form.is_archived ? 'Archived gifts stay out of the guest list.' : 'Hidden gifts stay on your list, out of guest view.'}</p>
           </aside>
         </div>
 

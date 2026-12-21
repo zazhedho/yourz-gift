@@ -95,6 +95,15 @@ describe('GiftListDetail', () => {
     expect(screen.getByRole('button', { name: /view reservations/i })).toBeInTheDocument()
   })
 
+  it('marks gifts hidden from guests so the owner can still find them', async () => {
+    giftService.listItems.mockResolvedValueOnce({
+      data: { data: [{ id: 'item-9', name: 'Secret gift', quantity: 1, quantity_remaining: 1, is_active: false, is_archived: false, priority: 0, created_at: '2026-08-01T10:00:00Z' }] },
+    })
+    renderDetail()
+
+    expect(await screen.findByText(/Hidden from guests/)).toBeInTheDocument()
+  })
+
   it('sorts items by newest without refetching', async () => {
     const user = userEvent.setup()
     giftService.listItems.mockResolvedValueOnce({

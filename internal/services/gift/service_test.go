@@ -3,6 +3,7 @@ package servicegift
 import (
 	"context"
 	"errors"
+	"fmt"
 	"testing"
 	"time"
 	domaingift "yourz-gift/internal/domain/gift"
@@ -29,7 +30,7 @@ func TestBuildItemResponsesCalculatesRemaining(t *testing.T) {
 	}
 	svc := NewGiftService(fakeGiftListRepo{fake}, fakeGiftItemRepo{fake}, fakeGiftReservationRepo{fake}, nil, nil)
 
-	got, err := svc.buildItemResponses(context.Background(), "list-1", false)
+	got, err := svc.buildItemResponses(context.Background(), "list-1", false, false)
 	if err != nil {
 		t.Fatalf("buildItemResponses error = %v", err)
 	}
@@ -61,7 +62,7 @@ func TestBuildItemResponsesIncludesArchiveState(t *testing.T) {
 	}
 	svc := NewGiftService(fakeGiftListRepo{fake}, fakeGiftItemRepo{fake}, fakeGiftReservationRepo{fake}, nil, nil)
 
-	got, err := svc.buildItemResponses(context.Background(), "list-1", true)
+	got, err := svc.buildItemResponses(context.Background(), "list-1", true, true)
 	if err != nil {
 		t.Fatalf("buildItemResponses error = %v", err)
 	}
@@ -139,6 +140,34 @@ func TestGetPublicListRejectsExpiredList(t *testing.T) {
 	_, err := svc.GetPublicList(context.Background(), "ABC12345")
 	if !errors.Is(err, ErrGiftListNotPublic) {
 		t.Fatalf("err = %v, want ErrGiftListNotPublic", err)
+	}
+}
+
+func TestItemVisibilityByAudience(t *testing.T) {
+	fake := &fakeGiftRepo{list: domaingift.GiftList{
+		Id:           "list-1",
+		OwnerId:      "owner-1",
+		ShareCode:    "ABC12345",
+		Visibility:   domaingift.ListVisibilityPublic,
+		IsActive:     true,
+		NeverExpires: true,
+	}}
+	svc := NewGiftService(fakeGiftListRepo{fake}, fakeGiftItemRepo{fake}, fakeGiftReservationRepo{fake}, nil, nil)
+	ctx := context.Background()
+
+	if _, err := svc.GetPublicList(ctx, "ABC12345"); err != nil {
+		t.Fatalf("GetPublicList: %v", err)
+	}
+	if _, err := svc.GetPublicItems(ctx, "ABC12345"); err != nil {
+		t.Fatalf("GetPublicItems: %v", err)
+	}
+	if _, err := svc.GetOwnerItems(ctx, "owner-1", "list-1", false); err != nil {
+		t.Fatalf("GetOwnerItems: %v", err)
+	}
+
+	want := [][2]bool{{false, false}, {false, false}, {false, true}}
+	if fmt.Sprint(fake.itemCalls) != fmt.Sprint(want) {
+		t.Fatalf("GetItemsByList (includeArchived, includeInactive) calls = %v, want %v (guests must never get inactive items)", fake.itemCalls, want)
 	}
 }
 
@@ -320,6 +349,7 @@ type fakeGiftRepo struct {
 	updatedReservation domaingift.GiftReservation
 	friendLists        []domaingift.GiftList
 	reserved           map[string]int
+	itemCalls          [][2]bool // (includeArchived, includeInactive) per GetItemsByList call
 }
 
 type fakeGiftListRepo struct{ *fakeGiftRepo }
@@ -364,7 +394,8 @@ func (f fakeGiftItemRepo) GetAll(context.Context, filter.BaseParams) ([]domaingi
 func (f fakeGiftItemRepo) Update(context.Context, domaingift.GiftItem) error { return nil }
 func (f fakeGiftItemRepo) Delete(context.Context, string) error              { return nil }
 func (f fakeGiftItemRepo) SoftDelete(context.Context, string, string) error  { return nil }
-func (f fakeGiftItemRepo) GetItemsByList(context.Context, string, bool) ([]domaingift.GiftItem, error) {
+func (f fakeGiftItemRepo) GetItemsByList(_ context.Context, _ string, includeArchived, includeInactive bool) ([]domaingift.GiftItem, error) {
+	f.itemCalls = append(f.itemCalls, [2]bool{includeArchived, includeInactive})
 	return f.items, nil
 }
 func (f fakeGiftItemRepo) ReorderItems(context.Context, string, []dto.GiftItemPriority) error {

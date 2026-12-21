@@ -19,7 +19,7 @@ type RepoGiftListInterface interface {
 type RepoGiftItemInterface interface {
 	interfacegeneric.GenericRepository[domaingift.GiftItem]
 
-	GetItemsByList(ctx context.Context, listId string, includeArchived bool) ([]domaingift.GiftItem, error)
+	GetItemsByList(ctx context.Context, listId string, includeArchived, includeInactive bool) ([]domaingift.GiftItem, error)
 	ReorderItems(ctx context.Context, listId string, items []dto.GiftItemPriority) error
 }
 
