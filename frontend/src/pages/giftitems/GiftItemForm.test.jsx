@@ -67,24 +67,33 @@ describe('GiftItemForm', () => {
     expect(quantity).toHaveValue(999)
   })
 
-  it('saves guest visibility and archive state through the existing payload', async () => {
-    const user = userEvent.setup()
+  it('does not offer visibility when adding, since new gifts are always shown', () => {
     renderAddForm()
+    expect(screen.queryByRole('radiogroup')).not.toBeInTheDocument()
+  })
 
-    await user.type(screen.getByRole('textbox', { name: 'Gift name' }), 'Soft blanket')
-    await user.click(screen.getByRole('button', { name: /hidden/i }))
-    expect(screen.getByText('Not shown')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: /archived/i }))
+  it('archives and restores an existing gift through updateItem, keeping reserved units in the preview', async () => {
+    const user = userEvent.setup()
+    giftService.updateItem.mockResolvedValue({})
+    const item = { id: 'item-1', list_id: 'list-1', name: 'Soft blanket', quantity: 3, quantity_remaining: 1, is_active: true, is_archived: true }
+    render(
+      <MemoryRouter initialEntries={[{ pathname: '/items/item-1/edit', state: { item } }]}>
+        <Routes>
+          <Route path="/items/:itemId/edit" element={<GiftItemForm />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole('radio', { name: /archived/i })).toBeChecked()
     expect(screen.getByText('Archived gifts stay out of the guest list.')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Add gift' }))
+    expect(within(screen.getByRole('complementary', { name: 'Live gift preview' })).getByText('1 remaining')).toBeInTheDocument()
 
-    await waitFor(() => expect(giftService.createItem).toHaveBeenCalledWith('list-1', expect.objectContaining({
-      name: 'Soft blanket',
-      price: null,
-      quantity: 1,
-      priority: 0,
-      is_active: false,
-      is_archived: true,
+    await user.click(screen.getByRole('radio', { name: /shown to guests/i }))
+    await user.click(screen.getByRole('button', { name: 'Save changes' }))
+
+    await waitFor(() => expect(giftService.updateItem).toHaveBeenCalledWith('item-1', expect.objectContaining({
+      is_active: true,
+      is_archived: false,
     })))
   })
 })

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { ArrowLeft, Eye, Gift } from 'lucide-react'
+import { ArrowLeft, Baby, Cake, Clock, Eye, Gift, Globe, Heart, Home, Lock, PartyPopper, User } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 
 import Button from '../../components/common/Button'
@@ -127,13 +127,14 @@ const GiftListForm = () => {
               </FormField>
               <FormField label="Occasion">
                 <select className="select" name="occasion_type" onChange={update} value={form.occasion_type}>
-                  <option value="custom">Custom</option>
-                  <option value="birthday">Birthday</option>
-                  <option value="wedding">Wedding</option>
-                  <option value="baby_shower">Baby shower</option>
-                  <option value="baby_registry">Baby registry</option>
-                  <option value="housewarming">Housewarming</option>
-                  <option value="holiday">Holiday</option>
+                  <button><selectedcontent></selectedcontent></button>
+                  <option value="custom"><Gift size={18} aria-hidden="true" /> Custom</option>
+                  <option value="birthday"><Cake size={18} aria-hidden="true" /> Birthday</option>
+                  <option value="wedding"><Heart size={18} aria-hidden="true" /> Wedding</option>
+                  <option value="baby_shower"><Baby size={18} aria-hidden="true" /> Baby shower</option>
+                  <option value="baby_registry"><Baby size={18} aria-hidden="true" /> Baby registry</option>
+                  <option value="housewarming"><Home size={18} aria-hidden="true" /> Housewarming</option>
+                  <option value="holiday"><PartyPopper size={18} aria-hidden="true" /> Holiday</option>
                 </select>
               </FormField>
             </div>
@@ -175,14 +176,16 @@ const GiftListForm = () => {
             <div className="gift-list-form__sharing-grid">
               <FormField label="Visibility">
                 <select className="select" name="visibility" onChange={update} value={form.visibility}>
-                  <option value="public">Public</option>
-                  <option value="private">Private</option>
+                  <button><selectedcontent></selectedcontent></button>
+                  <option value="public"><Globe size={18} aria-hidden="true" /> Public</option>
+                  <option value="private"><Lock size={18} aria-hidden="true" /> Private</option>
                 </select>
               </FormField>
               <FormField label="Reservation visibility">
                 <select className="select" name="reservation_visibility" onChange={update} value={form.reservation_visibility}>
-                  <option value="immediately">Immediately</option>
-                  <option value="owner_only">Owner only</option>
+                  <button><selectedcontent></selectedcontent></button>
+                  <option value="immediately"><Clock size={18} aria-hidden="true" /> Immediately</option>
+                  <option value="owner_only"><User size={18} aria-hidden="true" /> Owner only</option>
                 </select>
               </FormField>
             </div>
@@ -213,7 +216,7 @@ const GiftListForm = () => {
             <div className="gift-list-preview__hero">
               <div className="gift-list-preview__copy">
                 <span className="gift-list-preview__occasion">{formatOccasion(form.occasion_type)}</span>
-                <h2>{form.title}</h2>
+                <h2>{form.title || 'Your list title'}</h2>
                 <p>{flattenDescription(form.description) || 'Choose a gift and reserve it for the owner.'}</p>
               </div>
               <div className="gift-list-preview__media">

@@ -81,7 +81,7 @@ const PublicGiftCard = ({ inert = false, item, onReserve }) => {
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            cursor: canReserve ? 'pointer' : 'not-allowed',
+            cursor: inert ? 'default' : canReserve ? 'pointer' : 'not-allowed',
           }}
         >
           <ShoppingBag size={18} /> {canReserve ? 'Reserve' : 'Reserved'}

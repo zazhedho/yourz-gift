@@ -76,15 +76,12 @@ const GiftItemForm = () => {
     )
   }
 
-  const visibility = form.is_archived ? 'archived' : form.is_active ? 'visible' : 'hidden'
   const guestVisible = form.is_active && !form.is_archived
+  // Already-reserved units stay reserved, so the preview subtracts them from the edited quantity.
+  const reserved = Math.max(0, (stateItem?.quantity ?? 0) - (stateItem?.quantity_remaining ?? stateItem?.quantity ?? 0))
 
   const setVisibility = (value) => {
-    if (value === 'archived') {
-      setForm((current) => ({ ...current, is_archived: true }))
-      return
-    }
-    setForm((current) => ({ ...current, is_active: value === 'visible', is_archived: false }))
+    setForm((current) => (value === 'archived' ? { ...current, is_archived: true } : { ...current, is_active: true, is_archived: false }))
   }
 
   return (
@@ -132,6 +129,7 @@ const GiftItemForm = () => {
               <div className="form-grid pricing-quantity-grid">
                 <FormField label="Currency">
                   <select className="select" name="currency" onChange={update} value={form.currency}>
+                    <button><selectedcontent></selectedcontent></button>
                     <option value="IDR">IDR - Rupiah</option>
                     <option value="USD">USD - US Dollar</option>
                     <option value="EUR">EUR - Euro</option>
@@ -174,29 +172,29 @@ const GiftItemForm = () => {
               </div>
             </section>
 
-            <section className="gift-form-section gift-form-section--visibility">
-              <div className="gift-form-section__heading">
-                <span className="gift-form-section__number">04</span>
-                <div>
-                  <h2>Guest visibility</h2>
-                  <p>Choose how guests see this gift.</p>
+            {editing && (
+              <section aria-labelledby="gift-visibility-title" className="gift-form-section gift-form-section--visibility">
+                <div className="gift-form-section__heading">
+                  <span className="gift-form-section__number">04</span>
+                  <div>
+                    <h2 id="gift-visibility-title">Guest visibility</h2>
+                    <p>Choose whether guests see this gift.</p>
+                  </div>
                 </div>
-              </div>
-              <div aria-label="Gift visibility" className="gift-visibility-options" role="group">
-                <button aria-pressed={visibility === 'visible'} className={`gift-visibility-option${visibility === 'visible' ? ' is-selected' : ''}`} onClick={() => setVisibility('visible')} type="button">
-                  <strong>Shown to guests</strong>
-                  <span>Guests can see and reserve it.</span>
-                </button>
-                <button aria-pressed={visibility === 'hidden'} className={`gift-visibility-option${visibility === 'hidden' ? ' is-selected' : ''}`} onClick={() => setVisibility('hidden')} type="button">
-                  <strong>Hidden</strong>
-                  <span>Keep it here, out of guest view.</span>
-                </button>
-                <button aria-pressed={visibility === 'archived'} className={`gift-visibility-option${visibility === 'archived' ? ' is-selected' : ''}`} onClick={() => setVisibility('archived')} type="button">
-                  <strong>Archived</strong>
-                  <span>Keep it in your archived gifts.</span>
-                </button>
-              </div>
-            </section>
+                <div aria-labelledby="gift-visibility-title" className="gift-visibility-options" role="radiogroup">
+                  <label className={`gift-visibility-option${guestVisible ? ' is-selected' : ''}`}>
+                    <input checked={guestVisible} className="sr-only" name="visibility" onChange={() => setVisibility('visible')} type="radio" />
+                    <strong>Shown to guests</strong>
+                    <span>Guests can see and reserve it.</span>
+                  </label>
+                  <label className={`gift-visibility-option${form.is_archived ? ' is-selected' : ''}`}>
+                    <input checked={!!form.is_archived} className="sr-only" name="visibility" onChange={() => setVisibility('archived')} type="radio" />
+                    <strong>Archived</strong>
+                    <span>Hidden from guests, kept in your archived gifts.</span>
+                  </label>
+                </div>
+              </section>
+            )}
           </div>
 
           <aside aria-label="Live gift preview" className="gift-item-preview">
@@ -208,12 +206,13 @@ const GiftItemForm = () => {
               inert
               item={{
                 ...form,
+                can_reserve: undefined,
                 price: form.price === '' || form.price === null || form.price === undefined ? null : Number(form.price),
                 quantity: Number(form.quantity || 0),
-                quantity_remaining: Number(form.quantity || 0),
+                quantity_remaining: Math.max(0, Number(form.quantity || 0) - reserved),
               }}
             />
-            <p className="gift-item-preview__note">{guestVisible ? 'This is how your gift will look on the list.' : form.is_archived ? 'Archived gifts stay out of the guest list.' : 'Hidden gifts stay here, out of guest view.'}</p>
+            <p className="gift-item-preview__note">{guestVisible ? 'This is how your gift will look on the list.' : 'Archived gifts stay out of the guest list.'}</p>
           </aside>
         </div>
 
