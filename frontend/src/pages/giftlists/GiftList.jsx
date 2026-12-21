@@ -111,7 +111,17 @@ const GiftList = () => {
   }
 
   if (loading) return <Loading label="Loading gift lists" />
-  if (error) return <RetryState message={error} onRetry={loadLists} />
+  if (error) {
+    return (
+      <section className="wish-page">
+        <div className="wish-hero">
+          <h1>Your lists</h1>
+          <p>Keep your wishes together and see what your friends have shared.</p>
+        </div>
+        <RetryState message={error} onRetry={loadLists} title="We couldn’t load your lists" />
+      </section>
+    )
+  }
 
   const visibleLists = lists.filter((list) => (status === 'current' ? isGiftListCurrent(list) : !isGiftListCurrent(list)))
   const listLabel = view === 'friends' ? 'Friends' : status === 'current' ? 'Current and upcoming' : 'Previous'
@@ -216,11 +226,12 @@ const GiftList = () => {
         open={Boolean(deleteId)} 
         title="Delete this list"
         message="Are you sure you want to delete this gift list? This action cannot be undone."
+        confirmLabel="Delete list"
         onConfirm={confirmDelete}
         onCancel={() => setDeleteId(null)}
       />
 
-      <p className="wish-end">You've reached the end</p>
+      {visibleLists.length > 0 ? <p className="wish-end">You've reached the end</p> : null}
     </section>
   )
 }

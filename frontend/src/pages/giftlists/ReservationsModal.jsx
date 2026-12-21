@@ -31,7 +31,7 @@ const ReservationsModal = ({
   }
 
   return createPortal(
-    <div className="dialog-backdrop" onClick={onClose} role="presentation" style={{ zIndex: 9999 }}>
+    <div className="dialog-backdrop dialog-backdrop--elevated" onClick={onClose} role="presentation">
       <section aria-label={`Reservations for ${item.name}`} aria-modal="true" className="dialog dialog--reservations" onClick={(event) => event.stopPropagation()} role="dialog">
         <button aria-label="Close" className="dialog__close" onClick={onClose} type="button"><X size={18} /></button>
 
@@ -93,7 +93,7 @@ const ReservationsModal = ({
       </section>
 
       {releaseTarget ? (
-        <div className="dialog-backdrop dialog-backdrop--nested" onClick={(event) => { event.stopPropagation(); closeRelease() }} role="presentation" style={{ zIndex: 10000 }}>
+        <div className="dialog-backdrop dialog-backdrop--nested" onClick={(event) => { event.stopPropagation(); closeRelease() }} role="presentation">
           <section aria-label="Release reservation" aria-modal="true" className="dialog dialog--release" onClick={(event) => event.stopPropagation()} role="dialog">
             <h2>Release reservation</h2>
             <p>Share an optional note about why this reservation is being released.</p>

@@ -1,6 +1,6 @@
 const Loading = ({ label = 'Loading' }) => (
-  <div className="loading" role="status">
-    <div className="spinner" />
+  <div aria-live="polite" className="loading" role="status">
+    <div aria-hidden="true" className="spinner" />
     <span>{label}</span>
   </div>
 )

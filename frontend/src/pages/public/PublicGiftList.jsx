@@ -1,7 +1,7 @@
 import { ExternalLink, Gift, CheckCircle2, ShoppingBag, Package, PackageX, RotateCw, Search, X, Globe } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 
 import Button from '../../components/common/Button'
 import FloatingStickers from '../../components/common/FloatingStickers'
@@ -112,18 +112,22 @@ const PublicGiftList = () => {
         <div className="public-error__icon"><PackageX size={38} /></div>
         <h2>{error === 'not-found' ? 'List not found' : 'This list couldn’t be loaded'}</h2>
         <p>{error === 'not-found' ? 'We couldn’t find this gift list. The link may be out of date, or the owner may have removed it.' : 'We couldn’t load this gift list. Check your connection, then try again.'}</p>
-        <button className="button button--primary" onClick={load} type="button">
-          <RotateCw size={16} /> Try again
-        </button>
+        {error === 'not-found' ? (
+          <Link className="button button--primary" to="/">Go to Yourz Gift</Link>
+        ) : (
+          <button className="button button--primary" onClick={load} type="button">
+            <RotateCw size={16} /> Try again
+          </button>
+        )}
       </div>
     </div>
   )
 
+  const searchTerm = search.trim().toLowerCase()
   const filteredItems = items
     .filter((item) => {
-      if (!search) return true
-      const s = search.toLowerCase()
-      return item.name?.toLowerCase().includes(s) || item.description?.toLowerCase().includes(s)
+      if (!searchTerm) return true
+      return item.name?.toLowerCase().includes(searchTerm) || item.description?.toLowerCase().includes(searchTerm)
     })
     .sort((a, b) => {
       const availabilityOrder = Number(isItemAvailable(b)) - Number(isItemAvailable(a))
@@ -215,8 +219,8 @@ const PublicGiftList = () => {
         {filteredItems.length === 0 ? (
           <div className="gift-detail-empty">
             <Package size={48} color="var(--color-muted)" />
-            <h2>No items found</h2>
-            <p>{search ? 'Change the search term.' : 'The owner has not added public gift items yet.'}</p>
+            <h2>{searchTerm ? 'No gifts match your search' : 'No gifts yet'}</h2>
+            <p>{searchTerm ? 'Try a different search term.' : 'The owner hasn’t added any gifts to this list yet.'}</p>
           </div>
         ) : (
           <div className="gift-detail-items">
@@ -297,7 +301,7 @@ const PublicGiftList = () => {
       )}
 
       {showDescription && createPortal(
-        <div className="dialog-backdrop" role="presentation" style={{ zIndex: 9999 }}>
+        <div className="dialog-backdrop dialog-backdrop--elevated" role="presentation">
           <div className="dialog gift-description-dialog" role="dialog" aria-modal="true" aria-label="Gift list description">
             <div className="gift-description-dialog__header">
               <div>

@@ -20,7 +20,7 @@ const ShippingModal = ({ note, onClose }) => {
   }
 
   return createPortal(
-    <div className="dialog-backdrop" role="presentation" style={{ zIndex: 9999 }}>
+    <div className="dialog-backdrop dialog-backdrop--elevated" role="presentation">
       <section aria-label="Shipping Address" aria-modal="true" className="dialog dialog--shipping" role="dialog">
         <span className="shipping-modal__icon"><MapPin size={25} /></span>
         <h2>Shipping details</h2>

@@ -142,6 +142,27 @@ describe('GiftListDetail', () => {
     expect(giftCard).not.toHaveTextContent('IDR')
   })
 
+  it('invites the owner to add the first gift when the list is empty', async () => {
+    giftService.listItems.mockResolvedValueOnce({ data: { data: [] } })
+    giftService.listReservations.mockResolvedValueOnce({ data: { data: [] } })
+    renderDetail()
+
+    expect(await screen.findByRole('heading', { name: 'Ready for your first gift?' })).toBeInTheDocument()
+    expect(screen.getByText('Add the first gift to start building this list.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Add a gift' })).toBeInTheDocument()
+  })
+
+  it('shows search guidance when no gift matches the active search', async () => {
+    const user = userEvent.setup()
+    renderDetail()
+
+    await user.type(await screen.findByRole('textbox', { name: /search/i }), 'not on this list')
+
+    expect(await screen.findByRole('heading', { name: 'No items found' })).toBeInTheDocument()
+    expect(screen.getByText('Try a different search term or clear your search.')).toBeInTheDocument()
+    expect(screen.queryByText('Add the first gift to start building this list.')).not.toBeInTheDocument()
+  })
+
   it('sorts items by newest without refetching', async () => {
     const user = userEvent.setup()
     giftService.listItems.mockResolvedValueOnce({

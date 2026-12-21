@@ -98,7 +98,17 @@ const GiftReceived = () => {
   }
 
   if (loading) return <Loading label="Loading received gifts" />
-  if (error) return <RetryState message={error} onRetry={load} />
+  if (error) {
+    return (
+      <section className="received-page">
+        <header className="received-page__header">
+          <h1>Gifts you've received</h1>
+          <p>Here are the gifts reserved from your lists. A quick thank-you goes a long way.</p>
+        </header>
+        <RetryState message={error} onRetry={load} title="We couldn’t load your gifts" />
+      </section>
+    )
+  }
 
   return (
     <section className="received-page">
@@ -119,7 +129,7 @@ const GiftReceived = () => {
       </div>
 
       {visibleRows.length === 0 ? (
-        <div className="gift-detail-empty">
+        <div className="gift-detail-empty gift-detail-empty--light">
           <Gift size={38} />
           <h2>No gifts here yet</h2>
           <p>Reserved gifts from your lists will appear here.</p>

@@ -4,13 +4,15 @@ const Button = ({
   isLoading = false,
   variant = 'primary',
   type = 'button',
+  disabled = false,
   ...props
 }) => (
   <button
-    className={`button button--${variant} ${className}`}
-    disabled={isLoading || props.disabled}
-    type={type}
     {...props}
+    aria-busy={isLoading || undefined}
+    className={`button button--${variant} ${className}`}
+    disabled={isLoading || disabled}
+    type={type}
   >
     {isLoading ? 'Loading...' : children}
   </button>

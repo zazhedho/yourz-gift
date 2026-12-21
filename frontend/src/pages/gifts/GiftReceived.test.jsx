@@ -60,4 +60,14 @@ describe('GiftReceived', () => {
     expect(screen.getByText('Reservation in progress')).toBeInTheDocument()
     expect(screen.getByRole('article')).toHaveClass('received-page__card', 'is-reserved')
   })
+
+  it('keeps the empty message readable on the light page surface', async () => {
+    giftService.listLists.mockResolvedValueOnce({ data: { data: [] } })
+    render(<GiftReceived />, { wrapper: MemoryRouter })
+
+    expect(await screen.findByRole('heading', { name: 'Gifts you\'ve received' })).toBeInTheDocument()
+    const emptyHeading = await screen.findByRole('heading', { name: 'No gifts here yet' })
+    expect(emptyHeading.closest('.gift-detail-empty')).toHaveClass('gift-detail-empty--light')
+    expect(screen.getByText('Reserved gifts from your lists will appear here.')).toBeInTheDocument()
+  })
 })

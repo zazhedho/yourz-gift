@@ -90,6 +90,22 @@ describe('PublicGiftList', () => {
 
     expect(await screen.findByRole('heading', { name: 'List not found' })).toBeInTheDocument()
     expect(screen.getByText(/owner may have removed it/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Go to Yourz Gift' })).toHaveAttribute('href', '/')
+    expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument()
+  })
+
+  it('keeps the empty-list message guest-facing and switches to search guidance when needed', async () => {
+    giftService.listPublicItems.mockResolvedValueOnce({ data: { data: [] } })
+    const user = userEvent.setup()
+    renderPublicList()
+
+    expect(await screen.findByRole('heading', { name: 'No gifts yet' })).toBeInTheDocument()
+    expect(screen.getByText('The owner hasn’t added any gifts to this list yet.')).toBeInTheDocument()
+    expect(screen.queryByText(/add gift items/i)).not.toBeInTheDocument()
+
+    await user.type(screen.getByRole('textbox', { name: 'Search' }), 'crib')
+    expect(await screen.findByRole('heading', { name: 'No gifts match your search' })).toBeInTheDocument()
+    expect(screen.getByText('Try a different search term.')).toBeInTheDocument()
   })
 
   it('keeps a long gift readable without an image or price', async () => {

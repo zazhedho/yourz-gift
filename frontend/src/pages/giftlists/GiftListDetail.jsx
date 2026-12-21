@@ -222,8 +222,25 @@ const GiftListDetail = () => {
   }, [itemView, items, reservations, search, sortBy])
 
   if (loading) return <Loading label="Loading gift list detail" />
-  if (error) return <RetryState message={error} onRetry={load} />
-  if (!list) return <RetryState message="Gift list not found" onRetry={load} />
+  if (error || !list) {
+    return (
+      <>
+        <div className="gift-detail-hero gift-detail-hero--owner">
+          <FloatingStickers variant="hero" />
+          <div className="gift-detail-hero__content">
+            <div className="gift-detail-hero__copy">
+              <h1>Your gift list</h1>
+              <p>Review the list details and gifts you’ve added.</p>
+            </div>
+            <div className="gift-detail-hero__media"><Package size={64} /></div>
+          </div>
+        </div>
+        <section className="gift-detail-page">
+          <RetryState message={error || 'This gift list could not be found.'} onRetry={load} title="We couldn’t open this gift list" />
+        </section>
+      </>
+    )
+  }
 
   const summaryItems = items.filter((item) => item.is_active !== false && item.is_archived !== true)
   const availableItems = summaryItems.filter((item) => Number(item.quantity_remaining ?? item.quantity ?? 0) > 0).length
@@ -250,7 +267,7 @@ const GiftListDetail = () => {
             <div className="gift-detail-owner">
               <div className="gift-detail-owner__avatar">
                 {auth.user?.avatar_url ? (
-                  <img alt="" src={auth.user.avatar_url} style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
+                  <img alt="" src={auth.user.avatar_url} />
                 ) : (
                   String(auth.user?.name || auth.user?.email || 'Y').charAt(0).toUpperCase()
                 )}
@@ -313,9 +330,13 @@ const GiftListDetail = () => {
         {visibleItems.length === 0 ? (
           <div className="gift-detail-empty">
             <Package size={32} />
-            <h2>No items found</h2>
-            <p>{itemView === 'archived' ? 'No archived items yet.' : 'Add gift items or change the search term.'}</p>
-            {itemView === 'active' ? <Link className="button button--primary" to={`/lists/${listId}/items/new`}>Add item</Link> : null}
+            <h2>{search.trim() ? 'No items found' : itemView === 'archived' ? 'No archived items yet' : 'Ready for your first gift?'}</h2>
+            <p>{search.trim()
+              ? 'Try a different search term or clear your search.'
+              : itemView === 'archived'
+                ? 'Items you archive will appear here.'
+                : 'Add the first gift to start building this list.'}</p>
+            {itemView === 'active' ? <Link className="button button--primary" to={`/lists/${listId}/items/new`}>Add a gift</Link> : null}
           </div>
         ) : (
           visibleItems.map((item) => {
@@ -421,7 +442,7 @@ const GiftListDetail = () => {
       )}
 
       {showDescription && createPortal(
-        <div className="dialog-backdrop" role="presentation" style={{ zIndex: 9999 }}>
+        <div className="dialog-backdrop dialog-backdrop--elevated" role="presentation">
           <div className="dialog gift-description-dialog" role="dialog" aria-modal="true" aria-label="Gift list description">
             <div className="gift-description-dialog__header">
               <div>

@@ -54,7 +54,7 @@ const ReservationForm = ({ code, item, onClose, onReserved }) => {
   }
 
   const modalContent = (
-    <div className="dialog-backdrop" role="presentation" style={{ zIndex: 9999 }}>
+    <div className="dialog-backdrop dialog-backdrop--elevated" role="presentation">
       <section className="dialog dialog--reservation-form" role="dialog" aria-modal="true" aria-label={`Reserve ${item.name}`}>
         <button aria-label="Close reservation form" className="dialog__close" onClick={onClose} type="button"><X size={20} /></button>
         <div className="reservation-form__header">

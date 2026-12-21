@@ -125,9 +125,10 @@ const Friends = () => {
             </div>
           </div>
           <form className="friends-add-form" onSubmit={submitRequest}>
+            <label className="friends-add-form__label" htmlFor="friend-email">Friend email</label>
             <div className="friends-input">
               <input
-                aria-label="Friend email"
+                id="friend-email"
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="Their email address"
                 type="email"

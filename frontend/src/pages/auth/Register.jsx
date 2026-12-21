@@ -206,7 +206,7 @@ const Register = () => {
           <h1 className="page-title">Sign-up is closed</h1>
           <p className="page-subtitle">You can’t create a new account right now.</p>
           <ErrorBanner message={statusError || 'Sign-up is currently unavailable.'} />
-          <Link className="button button--primary" to="/login" style={{ width: '100%' }}>Sign in</Link>
+          <Link className="button button--primary register-status-link" to="/login">Sign in</Link>
         </section>
       </main>
     )

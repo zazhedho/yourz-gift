@@ -32,7 +32,7 @@ const ScrollUpButton = () => {
       title="Scroll to top"
       type="button"
     >
-      <ArrowUp size={22} strokeWidth={2.5} />
+      <ArrowUp aria-hidden="true" size={22} strokeWidth={2.5} />
     </button>
   )
 

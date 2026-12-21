@@ -5,7 +5,7 @@ const Footer = () => (
       <span>Yourz Gift</span>
     </div>
     <p>Made for the people you love and the things they’ll remember.</p>
-    <small>© {new Date().getFullYear()} Yourz Gift · Zaqia &amp; Zaidus. All rights reserved.</small>
+    <small>© {new Date().getFullYear()} Yourz Gift. All rights reserved.</small>
   </footer>
 )
 

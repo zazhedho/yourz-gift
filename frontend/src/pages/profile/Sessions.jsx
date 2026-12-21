@@ -65,6 +65,7 @@ const Sessions = () => {
   }, [load])
 
   const visibleSessions = useMemo(() => normalizeCurrentSession(sessions), [sessions])
+  const otherSessions = visibleSessions.filter((session) => !session.is_current_session)
 
   const revoke = async (sessionId) => {
     setBusy(sessionId)
@@ -107,9 +108,11 @@ const Sessions = () => {
 
         <div className="account-panel__bar">
           <strong>{visibleSessions.length} active sessions</strong>
-          <Button className="button button--ghost" disabled={busy === 'others'} onClick={revokeOthers} type="button">
-            Revoke other sessions
-          </Button>
+          {otherSessions.length > 0 ? (
+            <Button disabled={busy === 'others'} onClick={revokeOthers} type="button" variant="ghost">
+              Revoke other sessions
+            </Button>
+          ) : null}
         </div>
 
         {loading ? <Loading label="Loading sessions" /> : null}
@@ -137,7 +140,7 @@ const Sessions = () => {
               <div className="session-item__actions">
                 {!session.is_current_session ? (
                   <button
-                    aria-label="Revoke session"
+                    aria-label={`Revoke session for ${session.device_info || 'unknown device'}`}
                     className="wish-icon-action wish-icon-action--danger"
                     disabled={busy === session.session_id}
                     onClick={() => revoke(session.session_id)}
