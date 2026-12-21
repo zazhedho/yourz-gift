@@ -5,7 +5,7 @@ import mediaService from '../../services/mediaService'
 import { getErrorMessage, getResponseData } from '../../services/api'
 import FormField from './FormField'
 
-const ImageUploadField = ({ folder, label, onChange, value }) => {
+const ImageUploadField = ({ folder, label, onChange, size = 'default', value }) => {
   const [error, setError] = useState('')
   const [uploading, setUploading] = useState(false)
   const [deleting, setDeleting] = useState(false)
@@ -76,7 +76,7 @@ const ImageUploadField = ({ folder, label, onChange, value }) => {
             style={{
               border: `2px dashed ${dragActive ? '#f472b6' : 'rgba(0,0,0,0.15)'}`,
               borderRadius: '16px',
-              padding: '32px 20px',
+              padding: size === 'compact' ? '16px 12px' : '32px 20px',
               textAlign: 'center',
               background: dragActive ? 'rgba(244,63,94,0.02)' : 'rgba(255,255,255,0.5)',
               cursor: uploading ? 'not-allowed' : 'pointer',
@@ -84,7 +84,8 @@ const ImageUploadField = ({ folder, label, onChange, value }) => {
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              gap: '12px'
+              gap: size === 'compact' ? '8px' : '12px',
+              minHeight: size === 'compact' ? '120px' : undefined,
             }}
           >
             <input ref={inputRef} accept="image/*" disabled={uploading} onChange={upload} type="file" style={{ display: 'none' }} />
@@ -95,7 +96,7 @@ const ImageUploadField = ({ folder, label, onChange, value }) => {
               </>
             ) : (
               <>
-                <div style={{ background: '#ffffff', padding: '12px', borderRadius: '50%', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', color: '#f472b6' }}>
+                  <div style={{ background: '#ffffff', padding: size === 'compact' ? '8px' : '12px', borderRadius: '50%', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', color: '#f472b6' }}>
                   <ImagePlus size={24} />
                 </div>
                 <div>
@@ -113,7 +114,7 @@ const ImageUploadField = ({ folder, label, onChange, value }) => {
             onDrop={handleDrop}
             style={{ position: 'relative', borderRadius: '16px', overflow: 'hidden', border: `1px solid ${dragActive ? '#f472b6' : 'rgba(0,0,0,0.1)'}`, background: '#f8fafc' }}
           >
-            <img alt="Uploaded preview" src={value} style={{ width: '100%', maxHeight: '300px', objectFit: 'contain', display: 'block' }} />
+            <img alt="Uploaded preview" src={value} style={{ width: '100%', maxHeight: size === 'compact' ? '150px' : '300px', objectFit: 'contain', display: 'block' }} />
             {uploading ? (
               <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: 'rgba(255,255,255,0.72)' }}>
                 <Loader2 size={28} className="spinner" color="#f472b6" />

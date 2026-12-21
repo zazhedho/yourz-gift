@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
+import { ArrowLeft, Eye, Gift } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Gift, Cake, Heart, Baby, Home, PartyPopper, Globe, Lock, Clock, User } from 'lucide-react'
 
 import Button from '../../components/common/Button'
 import ErrorBanner from '../../components/common/ErrorBanner'
@@ -9,6 +9,7 @@ import ImageUploadField from '../../components/common/ImageUploadField'
 import Loading from '../../components/common/Loading'
 import giftService from '../../services/giftService'
 import { getErrorMessage, getResponseData } from '../../services/api'
+import { flattenDescription, formatOccasion } from '../../utils/giftDisplay'
 
 const defaultForm = {
   title: '',
@@ -52,7 +53,7 @@ const GiftListForm = () => {
       const data = getResponseData(response)
       setForm({ ...defaultForm, ...data, expires_at: toDateTimeLocalValue(data?.expires_at) })
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to load gift list'))
+      setError(getErrorMessage(err, 'We couldn’t load this list. Try again.'))
     } finally {
       setLoading(false)
     }
@@ -87,7 +88,7 @@ const GiftListForm = () => {
         navigate(created?.id ? `/lists/${created.id}` : '/lists')
       }
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to save gift list'))
+      setError(getErrorMessage(err, 'We couldn’t save this list. Try again.'))
     } finally {
       setSubmitting(false)
     }
@@ -96,105 +97,136 @@ const GiftListForm = () => {
   if (loading) return <Loading label="Loading gift list" />
 
   return (
-    <section className="surface form-surface">
-      <div className="page-header form-page-header">
-        <div>
-          <h1 className="page-title form-page-title">{editing ? 'Edit Gift List' : 'Create New Gift List'}</h1>
-          <p className="page-subtitle form-page-subtitle">Personalize your list for birthdays, weddings, or any custom occasion.</p>
+    <section className="surface gift-list-form-page">
+      <header className="gift-form-header gift-list-form-header">
+        <Link className="gift-form-header__back" to={editing ? `/lists/${listId}` : '/lists'}>
+          <ArrowLeft aria-hidden="true" size={17} /> {editing ? 'Back to list' : 'Back to your lists'}
+        </Link>
+        <div className="gift-form-header__copy">
+          <span className="gift-form-header__kicker">Gift list</span>
+          <h1 className="page-title">{editing ? 'Edit your list' : 'Create a gift list'}</h1>
+          <p className="page-subtitle">Make a personal list your friends will love to open.</p>
         </div>
-      </div>
-      
+      </header>
+
       <ErrorBanner message={error} />
-      
-      <form className="form form-container" onSubmit={submit}>
-        
-        {/* Basic Info Section */}
-        <div className="form-section">
-          <h3 className="form-section-title">Basic Information</h3>
-          <div className="form-grid">
-            <FormField label="Title">
-              <input className="input" maxLength="100" name="title" onChange={update} required value={form.title} placeholder="e.g. My 25th Birthday" style={{ background: 'rgba(255,255,255,0.7)', borderRadius: '12px' }} />
-            </FormField>
-            <FormField label="Occasion">
-              <select className="select" name="occasion_type" onChange={update} value={form.occasion_type} style={{ background: 'rgba(255,255,255,0.7)', borderRadius: '12px' }}>
-                <button><selectedcontent></selectedcontent></button>
-                <option value="custom"><Gift size={18} aria-hidden="true" /> Custom</option>
-                <option value="birthday"><Cake size={18} aria-hidden="true" /> Birthday</option>
-                <option value="wedding"><Heart size={18} aria-hidden="true" /> Wedding</option>
-                <option value="baby_shower"><Baby size={18} aria-hidden="true" /> Baby shower</option>
-                <option value="baby_registry"><Baby size={18} aria-hidden="true" /> Baby registry</option>
-                <option value="housewarming"><Home size={18} aria-hidden="true" /> Housewarming</option>
-                <option value="holiday"><PartyPopper size={18} aria-hidden="true" /> Holiday</option>
-              </select>
-            </FormField>
-          </div>
-          <div style={{ marginTop: '20px' }}>
-            <FormField label="Description">
-              <textarea className="textarea" maxLength="1000" name="description" onChange={update} value={form.description} placeholder="Tell your friends what this list is for..." style={{ background: 'rgba(255,255,255,0.7)', borderRadius: '12px' }} />
-            </FormField>
-          </div>
-        </div>
 
-        {/* Media & Shipping Section */}
-        <div className="form-section">
-          <h3 className="form-section-title">Media & Shipping</h3>
-        <ImageUploadField
-          folder="gift-lists"
-          label="Cover image"
-          onChange={(url) => updateField('cover_image_url', url)}
-          value={form.cover_image_url}
-        />
-          <div style={{ marginTop: '24px' }}>
-            <FormField label="Shipping note">
-              <textarea className="textarea" name="shipping_note" onChange={update} value={form.shipping_note} placeholder="Any specific instructions for delivery?" style={{ background: 'rgba(255,255,255,0.7)', borderRadius: '12px' }} />
-            </FormField>
-          </div>
-        </div>
-
-        {/* Settings Section */}
-        <div className="form-section">
-          <h3 className="form-section-title">Settings</h3>
-          <div className="form-grid">
-            <FormField label="Visibility">
-              <select className="select" name="visibility" onChange={update} value={form.visibility} style={{ background: 'rgba(255,255,255,0.7)', borderRadius: '12px' }}>
-                <button><selectedcontent></selectedcontent></button>
-                <option value="public"><Globe size={18} aria-hidden="true" /> Public</option>
-                <option value="private"><Lock size={18} aria-hidden="true" /> Private</option>
-              </select>
-            </FormField>
-            <FormField label="Reservation visibility">
-              <select className="select" name="reservation_visibility" onChange={update} value={form.reservation_visibility} style={{ background: 'rgba(255,255,255,0.7)', borderRadius: '12px' }}>
-                <button><selectedcontent></selectedcontent></button>
-                <option value="immediately"><Clock size={18} aria-hidden="true" /> Immediately</option>
-                <option value="owner_only"><User size={18} aria-hidden="true" /> Owner only</option>
-              </select>
-            </FormField>
-          </div>
-          <div style={{ marginTop: '24px' }}>
-            <label className="checkbox-row" style={{ fontWeight: 600, cursor: 'pointer', color: '#111827' }}>
-              <input checked={form.is_active} name="is_active" onChange={update} type="checkbox" style={{ accentColor: '#f472b6', width: '20px', height: '20px' }} />
-              List is Active
-            </label>
-          </div>
-          <div style={{ marginTop: '16px' }}>
-            <label className="checkbox-row" style={{ fontWeight: 600, cursor: 'pointer', color: '#111827' }}>
-              <input checked={form.never_expires} name="never_expires" onChange={update} type="checkbox" style={{ accentColor: '#f472b6', width: '20px', height: '20px' }} />
-              Active forever
-            </label>
-          </div>
-          {!form.never_expires ? (
-            <div style={{ marginTop: '20px', maxWidth: '360px' }}>
-              <FormField label="Expires at">
-                <input className="input" name="expires_at" onChange={update} required type="datetime-local" value={form.expires_at} style={{ background: 'rgba(255,255,255,0.7)', borderRadius: '12px' }} />
+      <form className="gift-list-form" onSubmit={submit}>
+        <div className="gift-list-form__grid">
+          <section className="gift-form-section gift-list-form-section gift-list-form-section--details">
+            <div className="gift-form-section__heading">
+              <span className="gift-form-section__number">01</span>
+              <div>
+                <h2>List details</h2>
+                <p>Set the occasion and add a note for your guests.</p>
+              </div>
+            </div>
+            <div className="form-grid gift-list-form__details-grid">
+              <FormField label="Title">
+                <input className="input" maxLength="100" name="title" onChange={update} placeholder="e.g. My 25th birthday" required value={form.title} />
+              </FormField>
+              <FormField label="Occasion">
+                <select className="select" name="occasion_type" onChange={update} value={form.occasion_type}>
+                  <option value="custom">Custom</option>
+                  <option value="birthday">Birthday</option>
+                  <option value="wedding">Wedding</option>
+                  <option value="baby_shower">Baby shower</option>
+                  <option value="baby_registry">Baby registry</option>
+                  <option value="housewarming">Housewarming</option>
+                  <option value="holiday">Holiday</option>
+                </select>
               </FormField>
             </div>
-          ) : null}
+            <FormField label="Description">
+              <textarea className="textarea" maxLength="1000" name="description" onChange={update} placeholder="Tell your friends what this list is for" value={form.description} />
+            </FormField>
+          </section>
+
+          <section className="gift-form-section gift-list-form-section">
+            <div className="gift-form-section__heading">
+              <span className="gift-form-section__number">02</span>
+              <div>
+                <h2>Cover and delivery</h2>
+                <p>Help guests recognize your list and send gifts.</p>
+              </div>
+            </div>
+            <div className="gift-list-form__cover">
+              <ImageUploadField
+                folder="gift-lists"
+                label="Cover image"
+                onChange={(url) => updateField('cover_image_url', url)}
+                size="compact"
+                value={form.cover_image_url}
+              />
+            </div>
+            <FormField label="Shipping note">
+              <textarea className="textarea" name="shipping_note" onChange={update} placeholder="Any specific instructions for delivery?" value={form.shipping_note} />
+            </FormField>
+          </section>
+
+          <section className="gift-form-section gift-list-form-section">
+            <div className="gift-form-section__heading">
+              <span className="gift-form-section__number">03</span>
+              <div>
+                <h2>Sharing and visibility</h2>
+                <p>Choose who can open the list and see reservations.</p>
+              </div>
+            </div>
+            <div className="gift-list-form__sharing-grid">
+              <FormField label="Visibility">
+                <select className="select" name="visibility" onChange={update} value={form.visibility}>
+                  <option value="public">Public</option>
+                  <option value="private">Private</option>
+                </select>
+              </FormField>
+              <FormField label="Reservation visibility">
+                <select className="select" name="reservation_visibility" onChange={update} value={form.reservation_visibility}>
+                  <option value="immediately">Immediately</option>
+                  <option value="owner_only">Owner only</option>
+                </select>
+              </FormField>
+            </div>
+            <div className="gift-list-form__checks">
+              <label className="checkbox-row gift-list-form__check">
+                <input checked={form.is_active} name="is_active" onChange={update} type="checkbox" />
+                <span><strong>Keep this list active</strong><small>Guests can open it while it stays active.</small></span>
+              </label>
+              <label className="checkbox-row gift-list-form__check">
+                <input checked={form.never_expires} name="never_expires" onChange={update} type="checkbox" />
+                <span><strong>Keep this list open indefinitely</strong><small>Turn this off to choose an end date.</small></span>
+              </label>
+            </div>
+            {!form.never_expires ? (
+              <div className="gift-list-form__expiry">
+                <FormField label="Expires at">
+                  <input className="input" name="expires_at" onChange={update} required type="datetime-local" value={form.expires_at} />
+                </FormField>
+              </div>
+            ) : null}
+          </section>
+
+          <aside aria-label="Live list preview" className="gift-list-preview">
+            <div className="gift-item-preview__heading">
+              <span><Eye aria-hidden="true" size={16} /> Guest preview</span>
+              <span className="gift-item-preview__live">List header</span>
+            </div>
+            <div className="gift-list-preview__hero">
+              <div className="gift-list-preview__copy">
+                <span className="gift-list-preview__occasion">{formatOccasion(form.occasion_type)}</span>
+                <h2>{form.title}</h2>
+                <p>{flattenDescription(form.description) || 'Choose a gift and reserve it for the owner.'}</p>
+              </div>
+              <div className="gift-list-preview__media">
+                {form.cover_image_url ? <img alt="" src={form.cover_image_url} /> : <Gift aria-hidden="true" size={42} />}
+              </div>
+            </div>
+            <p className="gift-item-preview__note">This is the list header guests see when they open your list.</p>
+          </aside>
         </div>
-        <div style={{ marginTop: '36px', paddingTop: '28px', borderTop: '1px solid rgba(0,0,0,0.06)' }}>
-          <div className="form-page-actions">
-            <Link className="button button--ghost form-btn-cancel" to={editing ? `/lists/${listId}` : '/lists'}>Cancel</Link>
-            <Button isLoading={submitting} type="submit" onClick={submit} className="button form-btn-submit">{editing ? 'Save changes' : 'Create list'}</Button>
-          </div>
+
+        <div className="gift-list-form-actions">
+          <Link className="button button--ghost form-btn-cancel" to={editing ? `/lists/${listId}` : '/lists'}>Cancel</Link>
+          <Button className="form-btn-submit" isLoading={submitting} type="submit">{editing ? 'Save changes' : 'Create list'}</Button>
         </div>
       </form>
     </section>
