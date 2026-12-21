@@ -501,9 +501,9 @@ func (s *GiftService) getOwnerItem(ctx context.Context, ownerId, itemId string) 
 	return item, nil
 }
 
-// ownerView also returns inactive (hidden) items, so owners can still find and edit them.
-func (s *GiftService) buildItemResponses(ctx context.Context, listId string, includeArchived, ownerView bool) ([]dto.GiftItemPublicResponse, error) {
-	items, err := s.ItemRepo.GetItemsByList(ctx, listId, includeArchived, ownerView)
+// includeInactive returns hidden items too; only the owner view may pass true.
+func (s *GiftService) buildItemResponses(ctx context.Context, listId string, includeArchived, includeInactive bool) ([]dto.GiftItemPublicResponse, error) {
+	items, err := s.ItemRepo.GetItemsByList(ctx, listId, includeArchived, includeInactive)
 	if err != nil {
 		return nil, err
 	}
