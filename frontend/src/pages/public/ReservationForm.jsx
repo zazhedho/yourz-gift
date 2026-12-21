@@ -40,11 +40,12 @@ const ReservationForm = ({ code, item, onClose, onReserved }) => {
     setSubmitting(true)
     setError('')
     try {
+      const quantity = clampQuantity(form.quantity, maxQuantity) || 1
       await giftService.reservePublicItem(code, item.id, {
         ...form,
-        quantity: clampQuantity(form.quantity, maxQuantity) || 1,
+        quantity,
       })
-      onReserved()
+      onReserved(quantity)
     } catch (err) {
       setError(getErrorMessage(err, 'Failed to reserve gift'))
     } finally {
@@ -54,29 +55,19 @@ const ReservationForm = ({ code, item, onClose, onReserved }) => {
 
   const modalContent = (
     <div className="dialog-backdrop" role="presentation" style={{ zIndex: 9999 }}>
-      <section className="dialog dialog--reservation-form" role="dialog" aria-modal="true" aria-label={`Reserve ${item.name}`} style={{ maxWidth: '420px', padding: '24px', borderRadius: '24px' }}>
-        <button onClick={onClose} style={{ position: 'absolute', right: '16px', top: '16px', background: 'transparent', border: 0, color: '#94a3b8', cursor: 'pointer', padding: '4px', display: 'flex' }}><X size={20} /></button>
-        <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-          <div style={{
-            width: '48px',
-            height: '48px',
-            background: 'rgba(168, 85, 247, 0.1)',
-            color: '#a78bfa',
-            borderRadius: '50%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            margin: '0 auto 12px'
-          }}>
+      <section className="dialog dialog--reservation-form" role="dialog" aria-modal="true" aria-label={`Reserve ${item.name}`}>
+        <button aria-label="Close reservation form" className="dialog__close" onClick={onClose} type="button"><X size={20} /></button>
+        <div className="reservation-form__header">
+          <div className="reservation-form__icon">
             <Gift size={24} />
           </div>
-          <h2 style={{ fontSize: '20px', margin: '0 0 4px', color: '#111827', fontWeight: 800 }}>Reserve this gift</h2>
-          <p style={{ margin: 0, color: '#64748b', fontSize: '14px', lineHeight: 1.5 }}>
-            Help the owner avoid duplicates by telling them you are getting <strong>{item.name}</strong>.
+          <h2>Reserve this gift</h2>
+          <p>
+            Let the owner know you plan to get <strong>{item.name}</strong>.
           </p>
         </div>
         <ErrorBanner message={error} />
-        <form className="form" onSubmit={submit} style={{ gap: '12px' }}>
+        <form className="form reservation-form__form" onSubmit={submit}>
           <FormField label="Email">
             <input className="input" name="guest_email" onChange={update} required type="email" value={form.guest_email} placeholder="Where can we reach you?" />
           </FormField>
@@ -89,13 +80,13 @@ const ReservationForm = ({ code, item, onClose, onReserved }) => {
           <FormField label="Note (Optional)">
             <textarea className="textarea" name="note" onChange={update} value={form.note} placeholder="Any message for the owner?" rows={2} />
           </FormField>
-          <label className="checkbox-row" style={{ marginTop: '4px', padding: '10px 14px', background: '#f8fafc', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <input checked={form.show_name} name="show_name" onChange={update} type="checkbox" style={{ width: '18px', height: '18px', accentColor: '#a78bfa' }} />
-            <span style={{ fontSize: '14px', color: '#334155', fontWeight: 500 }}>Show my name to the owner</span>
+          <label className="checkbox-row reservation-form__visibility">
+            <input checked={form.show_name} name="show_name" onChange={update} type="checkbox" />
+            <span>Show my name to the owner</span>
           </label>
-          <div className="actions" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginTop: '20px' }}>
-            <Button variant="ghost" onClick={onClose} style={{ width: '100%', minHeight: '44px', borderRadius: '99px', fontSize: '15px', color: '#64748b', background: '#f1f5f9' }}>Cancel</Button>
-            <Button isLoading={submitting} type="submit" style={{ width: '100%', minHeight: '44px', borderRadius: '99px', background: 'linear-gradient(135deg, #a78bfa 0%, #e879f9 100%)', color: 'white', border: 'none', fontSize: '15px', fontWeight: 700, boxShadow: '0 4px 12px rgba(168, 85, 247, 0.25)' }}>Confirm</Button>
+          <div className="actions reservation-form__actions">
+            <Button variant="ghost" onClick={onClose}>Cancel</Button>
+            <Button isLoading={submitting} type="submit">Confirm</Button>
           </div>
         </form>
       </section>

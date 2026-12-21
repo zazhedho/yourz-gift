@@ -44,5 +44,6 @@ describe('ReservationForm', () => {
     await userEvent.click(screen.getByRole('button', { name: /confirm/i }))
 
     expect(giftService.reservePublicItem).toHaveBeenCalledWith('ABC123', 'item-1', expect.objectContaining({ quantity: 1 }))
+    expect(onReserved).toHaveBeenCalledWith(1)
   })
 })

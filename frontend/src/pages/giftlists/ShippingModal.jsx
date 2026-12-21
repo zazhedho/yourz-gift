@@ -1,6 +1,7 @@
 import { MapPin, Copy, Check } from 'lucide-react'
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
+
 import Button from '../../components/common/Button'
 
 const ShippingModal = ({ note, onClose }) => {
@@ -18,62 +19,25 @@ const ShippingModal = ({ note, onClose }) => {
     }
   }
 
-  const modalContent = (
+  return createPortal(
     <div className="dialog-backdrop" role="presentation" style={{ zIndex: 9999 }}>
-      <div className="dialog dialog--shipping" role="dialog" aria-modal="true" aria-label="Shipping Address" style={{ maxWidth: '420px', padding: '32px', borderRadius: '24px', textAlign: 'center' }}>
-        <div style={{
-          width: '56px',
-          height: '56px',
-          background: 'rgba(16, 185, 129, 0.1)',
-          color: '#f472b6',
-          borderRadius: '50%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          margin: '0 auto 16px'
-        }}>
-          <MapPin size={28} />
+      <section aria-label="Shipping Address" aria-modal="true" className="dialog dialog--shipping" role="dialog">
+        <span className="shipping-modal__icon"><MapPin size={25} /></span>
+        <h2>Shipping details</h2>
+        <div className="shipping-modal__note">
+          <p>{note || 'No shipping details have been added to this list.'}</p>
         </div>
-        
-        <h2 style={{ fontSize: '22px', marginBottom: '20px', color: '#111827' }}>Shipping Details</h2>
-        
-        <div style={{ background: '#f8fafc', padding: '24px 20px', borderRadius: '16px', border: '1px solid #e2e8f0', marginBottom: '24px' }}>
-          <p style={{ margin: 0, fontSize: '18px', fontWeight: '500', lineHeight: 1.6, color: '#1e293b', whiteSpace: 'pre-wrap', textAlign: 'center' }}>
-            {note || 'No shipping details have been provided for this list.'}
-          </p>
-        </div>
-        
-        {note && (
-          <Button 
-            style={{ 
-              width: '100%', 
-              minHeight: '48px', 
-              borderRadius: '99px', 
-              background: '#f1f5f9', 
-              color: copied ? '#f472b6' : '#334155', 
-              border: 'none', 
-              marginBottom: '12px',
-              display: 'flex',
-              gap: '8px',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontWeight: '600'
-            }} 
-            onClick={handleCopy}
-          >
+        {note ? (
+          <Button className="button--ghost shipping-modal__action" onClick={handleCopy}>
             {copied ? <Check size={18} /> : <Copy size={18} />}
-            {copied ? 'Copied to clipboard!' : 'Copy Address'}
+            {copied ? 'Copied to clipboard!' : 'Copy address'}
           </Button>
-        )}
-
-        <Button style={{ width: '100%', minHeight: '48px', borderRadius: '99px', background: '#111827', color: '#ffffff', border: 'none' }} onClick={onClose}>
-          Close
-        </Button>
-      </div>
-    </div>
+        ) : null}
+        <Button className="button--secondary shipping-modal__action" onClick={onClose}>Close</Button>
+      </section>
+    </div>,
+    document.body,
   )
-
-  return createPortal(modalContent, document.body)
 }
 
 export default ShippingModal

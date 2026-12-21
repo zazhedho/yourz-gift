@@ -52,7 +52,7 @@ const GiftListForm = () => {
       const data = getResponseData(response)
       setForm({ ...defaultForm, ...data, expires_at: toDateTimeLocalValue(data?.expires_at) })
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to load gift list'))
+      setError(getErrorMessage(err, 'We couldn’t load this list. Try again.'))
     } finally {
       setLoading(false)
     }
@@ -87,7 +87,7 @@ const GiftListForm = () => {
         navigate(created?.id ? `/lists/${created.id}` : '/lists')
       }
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to save gift list'))
+      setError(getErrorMessage(err, 'We couldn’t save this list. Try again.'))
     } finally {
       setSubmitting(false)
     }
@@ -99,7 +99,7 @@ const GiftListForm = () => {
     <section className="surface form-surface">
       <div className="page-header form-page-header">
         <div>
-          <h1 className="page-title form-page-title">{editing ? 'Edit Gift List' : 'Create New Gift List'}</h1>
+          <h1 className="page-title form-page-title">{editing ? 'Edit your list' : 'Create a gift list'}</h1>
           <p className="page-subtitle form-page-subtitle">Personalize your list for birthdays, weddings, or any custom occasion.</p>
         </div>
       </div>
@@ -108,15 +108,15 @@ const GiftListForm = () => {
       
       <form className="form form-container" onSubmit={submit}>
         
-        {/* Basic Info Section */}
+        {/* List details */}
         <div className="form-section">
-          <h3 className="form-section-title">Basic Information</h3>
+          <h3 className="form-section-title">List details</h3>
           <div className="form-grid">
             <FormField label="Title">
-              <input className="input" maxLength="100" name="title" onChange={update} required value={form.title} placeholder="e.g. My 25th Birthday" style={{ background: 'rgba(255,255,255,0.7)', borderRadius: '12px' }} />
+              <input className="input" maxLength="100" name="title" onChange={update} required value={form.title} placeholder="e.g. My 25th birthday" style={{ background: 'rgb(var(--color-white-rgb) / .7)', borderRadius: '12px' }} />
             </FormField>
             <FormField label="Occasion">
-              <select className="select" name="occasion_type" onChange={update} value={form.occasion_type} style={{ background: 'rgba(255,255,255,0.7)', borderRadius: '12px' }}>
+              <select className="select" name="occasion_type" onChange={update} value={form.occasion_type} style={{ background: 'rgb(var(--color-white-rgb) / .7)', borderRadius: '12px' }}>
                 <button><selectedcontent></selectedcontent></button>
                 <option value="custom"><Gift size={18} aria-hidden="true" /> Custom</option>
                 <option value="birthday"><Cake size={18} aria-hidden="true" /> Birthday</option>
@@ -130,14 +130,14 @@ const GiftListForm = () => {
           </div>
           <div style={{ marginTop: '20px' }}>
             <FormField label="Description">
-              <textarea className="textarea" maxLength="1000" name="description" onChange={update} value={form.description} placeholder="Tell your friends what this list is for..." style={{ background: 'rgba(255,255,255,0.7)', borderRadius: '12px' }} />
+              <textarea className="textarea" maxLength="1000" name="description" onChange={update} value={form.description} placeholder="Tell your friends what this list is for..." style={{ background: 'rgb(var(--color-white-rgb) / .7)', borderRadius: '12px' }} />
             </FormField>
           </div>
         </div>
 
-        {/* Media & Shipping Section */}
+        {/* Cover and delivery */}
         <div className="form-section">
-          <h3 className="form-section-title">Media & Shipping</h3>
+          <h3 className="form-section-title">Cover and delivery</h3>
         <ImageUploadField
           folder="gift-lists"
           label="Cover image"
@@ -146,24 +146,24 @@ const GiftListForm = () => {
         />
           <div style={{ marginTop: '24px' }}>
             <FormField label="Shipping note">
-              <textarea className="textarea" name="shipping_note" onChange={update} value={form.shipping_note} placeholder="Any specific instructions for delivery?" style={{ background: 'rgba(255,255,255,0.7)', borderRadius: '12px' }} />
+              <textarea className="textarea" name="shipping_note" onChange={update} value={form.shipping_note} placeholder="Any specific instructions for delivery?" style={{ background: 'rgb(var(--color-white-rgb) / .7)', borderRadius: '12px' }} />
             </FormField>
           </div>
         </div>
 
-        {/* Settings Section */}
+        {/* Sharing and visibility */}
         <div className="form-section">
-          <h3 className="form-section-title">Settings</h3>
+          <h3 className="form-section-title">Sharing and visibility</h3>
           <div className="form-grid">
             <FormField label="Visibility">
-              <select className="select" name="visibility" onChange={update} value={form.visibility} style={{ background: 'rgba(255,255,255,0.7)', borderRadius: '12px' }}>
+              <select className="select" name="visibility" onChange={update} value={form.visibility} style={{ background: 'rgb(var(--color-white-rgb) / .7)', borderRadius: '12px' }}>
                 <button><selectedcontent></selectedcontent></button>
                 <option value="public"><Globe size={18} aria-hidden="true" /> Public</option>
                 <option value="private"><Lock size={18} aria-hidden="true" /> Private</option>
               </select>
             </FormField>
             <FormField label="Reservation visibility">
-              <select className="select" name="reservation_visibility" onChange={update} value={form.reservation_visibility} style={{ background: 'rgba(255,255,255,0.7)', borderRadius: '12px' }}>
+              <select className="select" name="reservation_visibility" onChange={update} value={form.reservation_visibility} style={{ background: 'rgb(var(--color-white-rgb) / .7)', borderRadius: '12px' }}>
                 <button><selectedcontent></selectedcontent></button>
                 <option value="immediately"><Clock size={18} aria-hidden="true" /> Immediately</option>
                 <option value="owner_only"><User size={18} aria-hidden="true" /> Owner only</option>
@@ -171,26 +171,26 @@ const GiftListForm = () => {
             </FormField>
           </div>
           <div style={{ marginTop: '24px' }}>
-            <label className="checkbox-row" style={{ fontWeight: 600, cursor: 'pointer', color: '#111827' }}>
-              <input checked={form.is_active} name="is_active" onChange={update} type="checkbox" style={{ accentColor: '#f472b6', width: '20px', height: '20px' }} />
-              List is Active
+            <label className="checkbox-row" style={{ fontWeight: 600, cursor: 'pointer', color: 'var(--color-ink)' }}>
+              <input checked={form.is_active} name="is_active" onChange={update} type="checkbox" style={{ accentColor: 'var(--color-pink)', width: '20px', height: '20px' }} />
+              Keep this list active
             </label>
           </div>
           <div style={{ marginTop: '16px' }}>
-            <label className="checkbox-row" style={{ fontWeight: 600, cursor: 'pointer', color: '#111827' }}>
-              <input checked={form.never_expires} name="never_expires" onChange={update} type="checkbox" style={{ accentColor: '#f472b6', width: '20px', height: '20px' }} />
-              Active forever
+            <label className="checkbox-row" style={{ fontWeight: 600, cursor: 'pointer', color: 'var(--color-ink)' }}>
+              <input checked={form.never_expires} name="never_expires" onChange={update} type="checkbox" style={{ accentColor: 'var(--color-pink)', width: '20px', height: '20px' }} />
+              Keep this list open indefinitely
             </label>
           </div>
           {!form.never_expires ? (
             <div style={{ marginTop: '20px', maxWidth: '360px' }}>
               <FormField label="Expires at">
-                <input className="input" name="expires_at" onChange={update} required type="datetime-local" value={form.expires_at} style={{ background: 'rgba(255,255,255,0.7)', borderRadius: '12px' }} />
+                <input className="input" name="expires_at" onChange={update} required type="datetime-local" value={form.expires_at} style={{ background: 'rgb(var(--color-white-rgb) / .7)', borderRadius: '12px' }} />
               </FormField>
             </div>
           ) : null}
         </div>
-        <div style={{ marginTop: '36px', paddingTop: '28px', borderTop: '1px solid rgba(0,0,0,0.06)' }}>
+        <div style={{ marginTop: '36px', paddingTop: '28px', borderTop: '1px solid rgb(var(--color-black-rgb) / .06)' }}>
           <div className="form-page-actions">
             <Link className="button button--ghost form-btn-cancel" to={editing ? `/lists/${listId}` : '/lists'}>Cancel</Link>
             <Button isLoading={submitting} type="submit" onClick={submit} className="button form-btn-submit">{editing ? 'Save changes' : 'Create list'}</Button>

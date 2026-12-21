@@ -35,7 +35,7 @@ describe('Login', () => {
     await userEvent.type(screen.getByLabelText('Email or phone'), 'jane@example.com')
     await userEvent.type(screen.getByLabelText('Password'), 'Password123!')
     await userEvent.click(screen.getByRole('button', { name: 'Mock Turnstile' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Login' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
 
     await waitFor(() => expect(login).toHaveBeenCalledWith({
       identifier: 'jane@example.com',

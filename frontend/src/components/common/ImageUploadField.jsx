@@ -71,106 +71,70 @@ const ImageUploadField = ({ folder, label, onChange, value }) => {
       <FormField error={error} label={label}>
         {!value ? (
           <div 
+            className={`image-upload-field__dropzone${dragActive ? ' is-active' : ''}`}
+            aria-disabled={uploading}
+            aria-label={label}
             onDragEnter={handleDrag} onDragLeave={handleDrag} onDragOver={handleDrag} onDrop={handleDrop}
             onClick={() => inputRef.current?.click()}
-            style={{
-              border: `2px dashed ${dragActive ? '#f472b6' : 'rgba(0,0,0,0.15)'}`,
-              borderRadius: '16px',
-              padding: '32px 20px',
-              textAlign: 'center',
-              background: dragActive ? 'rgba(244,63,94,0.02)' : 'rgba(255,255,255,0.5)',
-              cursor: uploading ? 'not-allowed' : 'pointer',
-              transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: '12px'
+            onKeyDown={(event) => {
+              if (!uploading && (event.key === 'Enter' || event.key === ' ')) {
+                event.preventDefault()
+                inputRef.current?.click()
+              }
             }}
+            role="button"
+            tabIndex={uploading ? -1 : 0}
           >
-            <input ref={inputRef} accept="image/*" disabled={uploading} onChange={upload} type="file" style={{ display: 'none' }} />
+            <input className="image-upload-field__input" ref={inputRef} accept="image/*" disabled={uploading} onChange={upload} type="file" />
             {uploading ? (
               <>
-                <Loader2 size={32} className="spinner" color="#f472b6" />
-                <span style={{ color: '#64748b', fontSize: '14px', fontWeight: 500 }}>Uploading your image...</span>
+                <Loader2 size={32} className="spinner" color="var(--color-pink-dark)" />
+                <span className="image-upload-field__progress">Uploading your image...</span>
               </>
             ) : (
               <>
-                <div style={{ background: '#ffffff', padding: '12px', borderRadius: '50%', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', color: '#f472b6' }}>
+                <div className="image-upload-field__icon">
                   <ImagePlus size={24} />
                 </div>
-                <div>
-                  <p style={{ margin: 0, fontWeight: 600, color: '#111827', fontSize: '15px' }}>Click to upload or drag and drop</p>
-                  <p style={{ margin: '4px 0 0', color: '#64748b', fontSize: '13px' }}>SVG, PNG, JPG or GIF (max. 5MB)</p>
+                <div className="image-upload-field__copy">
+                  <p className="image-upload-field__prompt">Click to upload or drag and drop</p>
+                  <p className="image-upload-field__hint">SVG, PNG, JPG or GIF (max. 5MB)</p>
                 </div>
               </>
             )}
           </div>
         ) : (
           <div
+            className={`image-upload-field__preview${dragActive ? ' is-active' : ''}`}
             onDragEnter={handleDrag}
             onDragLeave={handleDrag}
             onDragOver={handleDrag}
             onDrop={handleDrop}
-            style={{ position: 'relative', borderRadius: '16px', overflow: 'hidden', border: `1px solid ${dragActive ? '#f472b6' : 'rgba(0,0,0,0.1)'}`, background: '#f8fafc' }}
           >
-            <img alt="Uploaded preview" src={value} style={{ width: '100%', maxHeight: '300px', objectFit: 'contain', display: 'block' }} />
+            <img alt="Uploaded preview" className="image-upload-field__preview-image" src={value} />
             {uploading ? (
-              <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: 'rgba(255,255,255,0.72)' }}>
-                <Loader2 size={28} className="spinner" color="#f472b6" />
+              <div className="image-upload-field__overlay">
+                <Loader2 size={28} className="spinner" color="var(--color-pink-dark)" />
               </div>
             ) : null}
-            <input ref={inputRef} accept="image/*" disabled={uploading || deleting} onChange={upload} type="file" style={{ display: 'none' }} />
-            <div style={{ position: 'absolute', top: '12px', right: '12px', display: 'flex', gap: '8px' }}>
+            <input className="image-upload-field__input" ref={inputRef} accept="image/*" disabled={uploading || deleting} onChange={upload} type="file" />
+            <div className="image-upload-field__actions">
               <button
                 type="button"
                 aria-label="Replace image"
                 disabled={uploading || deleting}
                 onClick={() => inputRef.current?.click()}
-                style={{
-                  background: 'rgba(255,255,255,0.9)',
-                  backdropFilter: 'blur(8px)',
-                  WebkitBackdropFilter: 'blur(8px)',
-                  border: 'none',
-                  borderRadius: '50%',
-                  width: '36px',
-                  height: '36px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: uploading || deleting ? 'not-allowed' : 'pointer',
-                  boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                  color: '#111827',
-                  opacity: uploading || deleting ? 0.7 : 1,
-                  transition: 'all 0.2s'
-                }}
+                className="image-upload-field__action"
                 title="Replace image"
               >
                 <ImagePlus size={18} />
               </button>
-              <button 
-                type="button" 
+              <button
+                type="button"
                 disabled={uploading || deleting}
                 onClick={removeImage}
-                style={{
-                  background: 'rgba(255,255,255,0.9)',
-                  backdropFilter: 'blur(8px)',
-                  WebkitBackdropFilter: 'blur(8px)',
-                  border: 'none',
-                  borderRadius: '50%',
-                  width: '36px',
-                  height: '36px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: uploading || deleting ? 'not-allowed' : 'pointer',
-                  boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                  color: '#ef4444',
-                  opacity: uploading || deleting ? 0.7 : 1,
-                  transition: 'all 0.2s'
-                }}
+                className="image-upload-field__action image-upload-field__action--remove"
                 title="Remove image"
-                onMouseEnter={(e) => e.currentTarget.style.background = '#ffffff'}
-                onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.9)'}
               >
                 {deleting ? <Loader2 size={18} className="spinner" /> : <X size={18} />}
               </button>

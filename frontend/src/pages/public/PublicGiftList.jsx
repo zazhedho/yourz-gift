@@ -1,17 +1,18 @@
-import { ExternalLink, Gift, CheckCircle2, ShoppingBag, Package, PackageX, Search, X, Globe } from 'lucide-react'
+import { ExternalLink, Gift, CheckCircle2, ShoppingBag, Package, PackageX, RotateCw, Search, X, Globe } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useParams } from 'react-router-dom'
 
 import Button from '../../components/common/Button'
+import FloatingStickers from '../../components/common/FloatingStickers'
 import Loading from '../../components/common/Loading'
 import ScrollUpButton from '../../components/common/ScrollUpButton'
 import giftService from '../../services/giftService'
-import { getErrorMessage, getListData, getResponseData } from '../../services/api'
+import { getListData, getResponseData } from '../../services/api'
 import { flattenDescription, formatOccasion } from '../../utils/giftDisplay'
-import HeroBubbles from '../../components/common/HeroBubbles'
 import ReservationForm from './ReservationForm'
 import ShippingModal from '../giftlists/ShippingModal'
+import { cssUrl } from '../../utils/cssUrl'
 
 const formatPrice = (item) => {
   if (item.price === null || item.price === undefined) return ''
@@ -27,6 +28,18 @@ const remainingQuantity = (item) => Number(item.quantity_remaining ?? item.quant
 
 const isItemAvailable = (item) => item.can_reserve !== false && remainingQuantity(item) > 0
 
+const isItemFullyReserved = (item) => remainingQuantity(item) === 0 && Number(item.quantity ?? 1) > 0
+
+const stickerFills = ['var(--color-lilac)', 'var(--color-blush)', 'var(--color-butter)']
+
+const stickerFillFor = (item, index) => {
+  const priority = Number(item.priority)
+  return stickerFills[(Number.isFinite(priority) ? Math.abs(priority) : index) % stickerFills.length]
+}
+
+const prefersReducedMotion = () =>
+  typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 const sourceHost = (url) => {
   if (!url) return null
   try {
@@ -41,6 +54,7 @@ const PublicGiftList = () => {
   const [list, setList] = useState(null)
   const [items, setItems] = useState([])
   const [selectedItem, setSelectedItem] = useState(null)
+  const [peelingItemId, setPeelingItemId] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -50,8 +64,8 @@ const PublicGiftList = () => {
   const [search, setSearch] = useState('')
   const [sortBy, setSortBy] = useState('preferred')
 
-  const load = useCallback(async () => {
-    setLoading(true)
+  const load = useCallback(async ({ silent = false } = {}) => {
+    if (!silent) setLoading(true)
     setError('')
     try {
       const [listResponse, itemResponse] = await Promise.all([
@@ -61,7 +75,7 @@ const PublicGiftList = () => {
       setList(getResponseData(listResponse))
       setItems(getListData(itemResponse))
     } catch (err) {
-      setError(getErrorMessage(err, 'Gift list is unavailable'))
+      setError(err?.response?.status === 404 ? 'not-found' : 'load-failed')
     } finally {
       setLoading(false)
     }
@@ -71,41 +85,35 @@ const PublicGiftList = () => {
     load()
   }, [load])
 
-  const reserved = async () => {
+  const reserved = async (quantity) => {
+    const reservedItem = selectedItem
+    const reservedId = reservedItem?.id
+    const remaining = reservedItem ? Math.max(remainingQuantity(reservedItem) - quantity, 0) : 0
+    const becomesFullyReserved = Boolean(reservedItem && isItemFullyReserved({ ...reservedItem, quantity_remaining: remaining }))
+    const animatePeel = becomesFullyReserved && !prefersReducedMotion()
+    if (reservedId) {
+      setPeelingItemId(animatePeel ? reservedId : '')
+      setItems((current) => current.map((item) => item.id === reservedId
+        ? { ...item, quantity_remaining: remaining, can_reserve: remaining > 0 }
+        : item))
+    }
     setSelectedItem(null)
     setNotice('Gift reserved. Thank you.')
     setTimeout(() => setNotice(''), 3000)
-    await load()
+    if (animatePeel) await new Promise((resolve) => window.setTimeout(resolve, 400))
+    setPeelingItemId('')
+    await load({ silent: true })
   }
 
   if (loading) return <Loading label="Loading gift list" />
   if (error || !list) return (
-    <div style={{ minHeight: 'calc(100dvh - 92px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-      <div style={{ 
-        background: 'rgba(255, 255, 255, 0.7)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
-        borderRadius: '32px', padding: '60px 40px', textAlign: 'center',
-        boxShadow: '0 24px 48px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.8) inset',
-        maxWidth: '400px', width: '100%'
-      }}>
-        <div style={{ 
-          background: 'linear-gradient(135deg, #fecdd3, #fda4af)', color: '#be123c',
-          width: '80px', height: '80px', borderRadius: '50%', margin: '0 auto 24px',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          boxShadow: '0 12px 24px rgba(253, 164, 175, 0.3)'
-        }}>
-          <PackageX size={40} />
-        </div>
-        <h2 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', marginBottom: '12px', letterSpacing: '-0.5px' }}>List Not Found</h2>
-        <p style={{ color: '#64748b', fontSize: '15px', lineHeight: 1.6, marginBottom: '32px' }}>
-          We couldn't find the gift list you're looking for. The owner might have deleted it, or the link may be incorrect.
-        </p>
-        <button onClick={load} style={{
-          background: '#0f172a', color: '#ffffff', border: 'none', borderRadius: '999px',
-          padding: '12px 32px', fontSize: '15px', fontWeight: 700, cursor: 'pointer',
-          boxShadow: '0 8px 16px rgba(15, 23, 42, 0.15)', transition: 'transform 0.2s',
-          display: 'inline-flex', alignItems: 'center', gap: '8px'
-        }} onMouseOver={e => e.currentTarget.style.transform = 'translateY(-2px)'} onMouseOut={e => e.currentTarget.style.transform = 'translateY(0)'}>
-          <Search size={16} /> Try Again
+    <div className="public-error">
+      <div className="public-error__card">
+        <div className="public-error__icon"><PackageX size={38} /></div>
+        <h2>{error === 'not-found' ? 'List not found' : 'This list couldn’t be loaded'}</h2>
+        <p>{error === 'not-found' ? 'We couldn’t find this gift list. The link may be out of date, or the owner may have removed it.' : 'We couldn’t load this gift list. Check your connection, then try again.'}</p>
+        <button className="button button--primary" onClick={load} type="button">
+          <RotateCw size={16} /> Try again
         </button>
       </div>
     </div>
@@ -128,28 +136,24 @@ const PublicGiftList = () => {
     })
 
   const availableItems = items.filter(isItemAvailable).length
+  const fullyReservedItems = items.filter(isItemFullyReserved).length
   const showReadMore = shouldShowReadMore(list.description)
 
   return (
     <>
-      <div className="gift-detail-hero">
+      <div className="gift-detail-hero gift-detail-hero--public">
         {list.cover_image_url ? (
-          <div className="gift-detail-hero__bg" style={{ backgroundImage: `url(${list.cover_image_url})` }} />
+          <div className="gift-detail-hero__bg" style={{ backgroundImage: cssUrl(list.cover_image_url) }} />
         ) : null}
-        <HeroBubbles />
+        <FloatingStickers variant="hero" />
         <div className="gift-detail-hero__content">
           <div className="gift-detail-hero__copy">
-            <span className="gift-detail-hero__eyebrow">
-              <span>{formatOccasion(list.occasion_type)}</span>
-              {list.owner_name ? (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span className="gift-detail-hero__owner">by {list.owner_name}</span>
-                </>
-              ) : null}
-            </span>
             <h1>{list.title}</h1>
-            <p>{flattenDescription(list.description) || 'Choose a gift and reserve it for the owner.'}</p>
+            <span className="gift-detail-hero__meta">
+              <span>{formatOccasion(list.occasion_type)}</span>
+              {list.owner_name ? <span className="gift-detail-hero__owner">by {list.owner_name}</span> : null}
+            </span>
+            <p>{flattenDescription(list.description) || 'Choose something you’d love to give, then reserve it for the person you’re celebrating.'}</p>
             {showReadMore ? (
               <button className="gift-detail-description-button" onClick={() => setShowDescription(true)} type="button">
                 Read more
@@ -168,26 +172,15 @@ const PublicGiftList = () => {
       </div>
 
       <section className="gift-detail-page gift-detail-page--public">
-        <div className="gift-detail-stats">
-          <div>
-            <span>AVAILABLE ITEMS</span>
-            <strong>{availableItems}</strong>
-          </div>
-          <div>
-            <span>TOTAL ITEMS</span>
-            <strong>{items.length}</strong>
-          </div>
-          <div>
-            <span>SHIPPING ADDRESS</span>
-            <button onClick={() => setShowShipping(true)} type="button">View</button>
-          </div>
-        </div>
+        <p className="gift-detail-summary">
+          {fullyReservedItems} of {items.length} {items.length === 1 ? 'gift' : 'gifts'} reserved · {availableItems} still available
+        </p>
 
         <div className="gift-detail-controls">
           <label>
             Search
             <div className="gift-detail-search">
-              <Search size={18} color="#9ca3af" />
+              <Search size={18} color="var(--color-muted)" />
               <input 
                 placeholder="E.g. bunny toy" 
                 value={search}
@@ -210,89 +203,77 @@ const PublicGiftList = () => {
               <option value="name">Name (A-Z)</option>
             </select>
           </label>
+          <button className="gift-detail-shipping" onClick={() => setShowShipping(true)} type="button">Shipping details</button>
         </div>
 
         {notice ? (
           <div className="gift-detail-notice">
-            <CheckCircle2 size={18} color="#e879f9" /> <strong>{notice}</strong>
+            <CheckCircle2 size={18} color="var(--color-pink)" /> <strong>{notice}</strong>
           </div>
         ) : null}
 
         {filteredItems.length === 0 ? (
           <div className="gift-detail-empty">
-            <Package size={48} color="#94a3b8" />
+            <Package size={48} color="var(--color-muted)" />
             <h2>No items found</h2>
             <p>{search ? 'Change the search term.' : 'The owner has not added public gift items yet.'}</p>
           </div>
         ) : (
           <div className="gift-detail-items">
-            {filteredItems.map((item) => {
+            {filteredItems.map((item, index) => {
               const remaining = remainingQuantity(item)
               const canReserve = isItemAvailable(item)
+              const fullyReserved = isItemFullyReserved(item)
               const host = sourceHost(item.product_url)
               
               return (
-                <div className={`gift-detail-item ${!canReserve ? 'gift-detail-item--reserved' : ''}`} key={item.id}>
-                  <div className="gift-detail-item__status" style={{ background: canReserve ? '#e879f9' : '#64748b' }}>
-                    <div className="gift-detail-item__status-text">
-                      <Gift size={16} /> 
-                      {canReserve ? `${remaining} remaining` : 'Fully reserved'}
+                <div className={`gift-detail-item gift-detail-item--public ${fullyReserved ? 'gift-detail-item--reserved' : ''}`} key={item.id} style={{ '--gift-sticker-fill': stickerFillFor(item, index) }}>
+                  <div className={`gift-detail-item__status${remaining === 1 ? ' gift-detail-item__status--last-one' : ''}`}>
+                    <div className="gift-detail-item__source">
+                      {host ? <><Globe size={12} /><a href={item.product_url} rel="noreferrer" target="_blank">{host}</a></> : <><Package size={12} /> manual item</>}
+                      {item.product_url ? <a className="gift-detail-online" href={item.product_url} rel="noreferrer" target="_blank">View online <ExternalLink size={13} /></a> : null}
                     </div>
+                    <span className="gift-detail-item__status-text">
+                      {canReserve ? `${remaining} left` : fullyReserved ? 'Fully reserved' : 'Unavailable'}
+                    </span>
                   </div>
 
                   <div className="gift-detail-item__body">
-                    <div className="gift-detail-item__source">{host ? <><Globe size={12} /> {host}</> : <><Package size={12} /> manual item</>}</div>
                     <div className="gift-detail-item__main">
                       <div className="gift-detail-item__image">
                         {item.image_url ? (
                           <img alt={item.name} src={item.image_url} />
                         ) : (
-                          <Package size={24} color="#94a3b8" />
+                          <Package size={24} color="var(--color-muted)" />
                         )}
                       </div>
                       <div className="gift-detail-item__text">
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
-                          <h2 style={{ margin: 0, flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{item.name}</h2>
-                          {item.price && (
-                            <div className="gift-detail-item__price" style={{ color: '#e879f9', margin: 0, whiteSpace: 'nowrap', flexShrink: 0 }}>
-                              {formatPrice(item)}
-                            </div>
-                          )}
+                        <h2>{item.name}</h2>
+                        <div className="sticker-labels sticker-labels--item">
+                          {formatPrice(item) ? <span>{formatPrice(item)}</span> : null}
+                          <span>Qty {item.quantity ?? 1}</span>
+                          <span>Priority {Number(item.priority || 0) + 1}</span>
                         </div>
-                        <p>{item.description || item.name}</p>
-                        
-                        {item.product_url ? (
-                          <a className="gift-detail-online" href={item.product_url} rel="noreferrer" target="_blank" style={{ marginTop: '8px', textDecoration: 'none' }}>
-                            View online <ExternalLink size={14} />
-                          </a>
-                        ) : null}
+                        {item.description ? <p>{item.description}</p> : null}
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="gift-detail-item__footer">
-                    <div></div>
-                    <Button 
-                      disabled={!canReserve} 
+                    <Button className="gift-detail-item__reserve button--primary"
+                      disabled={!canReserve}
                       onClick={() => setSelectedItem(item)}
-                      style={{ 
-                        background: canReserve ? 'linear-gradient(135deg, #e879f9 0%, #f9a8d4 100%)' : '#e2e8f0', 
-                        color: canReserve ? 'white' : '#64748b',
-                        border: 'none',
-                        boxShadow: canReserve ? '0 4px 12px rgba(217, 70, 239, 0.25)' : 'none',
-                        minHeight: '44px',
-                        padding: '0 24px',
-                        borderRadius: '99px',
-                        fontWeight: 600,
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        cursor: canReserve ? 'pointer' : 'not-allowed'
-                      }}
                     >
-                      <ShoppingBag size={18} /> {canReserve ? 'Reserve' : 'Reserved'}
+                      <ShoppingBag size={16} /> {canReserve ? 'Reserve' : fullyReserved ? 'Reserved' : 'Unavailable'}
                     </Button>
                   </div>
+                  {peelingItemId === item.id ? (
+                    <span
+                      aria-hidden="true"
+                      className="gift-detail-item__peel-layer"
+                      onAnimationEnd={() => setPeelingItemId('')}
+                    >{item.name}</span>
+                  ) : null}
                 </div>
               )
             })}
@@ -320,7 +301,6 @@ const PublicGiftList = () => {
           <div className="dialog gift-description-dialog" role="dialog" aria-modal="true" aria-label="Gift list description">
             <div className="gift-description-dialog__header">
               <div>
-                <span>{formatOccasion(list.occasion_type)}</span>
                 <h2>{list.title}</h2>
               </div>
               <button aria-label="Close description" onClick={() => setShowDescription(false)} type="button">

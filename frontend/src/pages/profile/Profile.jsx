@@ -1,16 +1,17 @@
-import { Camera, Gift, RotateCcw, Star } from 'lucide-react'
+import { Camera } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import Button from '../../components/common/Button'
 import ErrorBanner from '../../components/common/ErrorBanner'
+import FloatingStickers from '../../components/common/FloatingStickers'
 import FormField from '../../components/common/FormField'
-import HeroBubbles from '../../components/common/HeroBubbles'
 import useAuth from '../../hooks/useAuth'
 import authService from '../../services/authService'
 import giftService from '../../services/giftService'
 import mediaService from '../../services/mediaService'
 import { getErrorMessage, getListData, getResponseData } from '../../services/api'
 import { isGiftListCurrent } from '../../utils/giftDisplay'
+import { cssUrl } from '../../utils/cssUrl'
 
 const defaultStats = { activeLists: 0, itemsWished: 0, pastLists: 0 }
 
@@ -70,7 +71,7 @@ const Profile = () => {
     try {
       await saveProfile(form)
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to update profile'))
+      setError(getErrorMessage(err, 'We couldn’t update your profile. Try again.'))
     } finally {
       setSaving(false)
     }
@@ -92,7 +93,7 @@ const Profile = () => {
         mediaService.deleteImage(previousUrl).catch(() => {})
       }
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to update avatar'))
+      setError(getErrorMessage(err, 'We couldn’t update your photo. Try again.'))
     } finally {
       setUploadingAvatar(false)
       if (fileRef.current) fileRef.current.value = ''
@@ -103,24 +104,30 @@ const Profile = () => {
     <section className="profile-page">
       <div className="profile-hero">
         {form.avatar_url && (
-          <div className="profile-hero__bg" style={{ backgroundImage: `url(${form.avatar_url})` }} />
+          <div className="profile-hero__bg" style={{ backgroundImage: cssUrl(form.avatar_url) }} />
         )}
-        <HeroBubbles />
-        <div className="profile-avatar-wrap">
-          <div className="profile-avatar">
-            {form.avatar_url ? <img alt="" src={form.avatar_url} /> : userInitial}
+        <FloatingStickers variant="hero" />
+        <div className="profile-hero__content">
+          <div className="profile-avatar-wrap">
+            <div className="profile-avatar">
+              {form.avatar_url ? <img alt="" src={form.avatar_url} /> : userInitial}
+            </div>
+            <input ref={fileRef} accept="image/*" onChange={uploadAvatar} style={{ display: 'none' }} type="file" />
+            <button aria-label="Change avatar" className="profile-avatar-edit" disabled={uploadingAvatar} onClick={() => fileRef.current?.click()} type="button">
+              <Camera size={18} />
+            </button>
           </div>
-          <input ref={fileRef} accept="image/*" onChange={uploadAvatar} style={{ display: 'none' }} type="file" />
-          <button aria-label="Change avatar" className="profile-avatar-edit" disabled={uploadingAvatar} onClick={() => fileRef.current?.click()} type="button">
-            <Camera size={18} />
-          </button>
-        </div>
-        <h1>{form.name || 'You'}</h1>
-        <p>Welcome to your Yourz Gift profile</p>
-        <div className="profile-stats" aria-label="Profile stats">
-          <div><span>Active Lists</span><strong><Gift size={28} /> {stats.activeLists}</strong></div>
-          <div><span>Items Wished</span><strong><Star size={30} /> {stats.itemsWished}</strong></div>
-          <div><span>Past Lists</span><strong><RotateCcw size={28} /> {stats.pastLists}</strong></div>
+          <div className="profile-hero__identity">
+            <h1>{form.name || 'You'}</h1>
+            <p>Your gift lists and details, all in one place.</p>
+          </div>
+          <div className="profile-stats" aria-label="Profile stats">
+            <span>{stats.activeLists} active {stats.activeLists === 1 ? 'list' : 'lists'}</span>
+            <span aria-hidden="true">·</span>
+            <span>{stats.itemsWished} gifts on your lists</span>
+            <span aria-hidden="true">·</span>
+            <span>{stats.pastLists} past {stats.pastLists === 1 ? 'list' : 'lists'}</span>
+          </div>
         </div>
         <div className="profile-hero__wave">
           <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -130,28 +137,28 @@ const Profile = () => {
       </div>
 
       <div className="profile-card">
-        <div style={{ marginBottom: '32px', textAlign: 'center' }}>
-          <h2 style={{ fontSize: '24px', color: '#0f172a', margin: '0 0 8px', fontWeight: 850 }}>Personal Details</h2>
-          <p style={{ color: '#64748b', margin: 0, fontSize: '15px' }}>Update your personal information and contact details.</p>
+        <div className="profile-card__intro">
+          <h2>Personal details</h2>
+          <p>Keep your name and contact details up to date.</p>
         </div>
         <ErrorBanner message={error} />
         {notice ? <div className="alert alert--success">{notice}</div> : null}
 
         <form className="form" onSubmit={submit}>
           <div className="form-grid">
-            <FormField label="Full Name">
+            <FormField label="Full name">
               <input className="input" name="name" onChange={update} required value={form.name} />
             </FormField>
-            <FormField label="Email Address">
+            <FormField label="Email address">
               <input className="input" disabled name="email" onChange={update} required type="email" value={form.email} />
             </FormField>
-            <FormField label="Phone Number">
+            <FormField label="Phone number">
               <input className="input" name="phone" onChange={update} value={form.phone || ''} />
             </FormField>
           </div>
 
           <div className="profile-actions">
-            <Button isLoading={saving} type="submit" style={{ background: 'linear-gradient(135deg, #a78bfa, #e879f9)', color: 'white', border: 'none', borderRadius: '999px', padding: '0 32px', height: '48px', fontWeight: 700, fontSize: '16px', boxShadow: '0 8px 20px rgba(168, 85, 247, 0.25)', transition: 'transform 0.2s, box-shadow 0.2s' }}>Save Changes</Button>
+            <Button className="button--primary" isLoading={saving} type="submit">Save changes</Button>
           </div>
         </form>
       </div>

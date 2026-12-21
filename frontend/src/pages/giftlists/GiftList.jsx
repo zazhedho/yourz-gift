@@ -1,4 +1,4 @@
-import { CheckCircle, ChevronRight, Copy, Edit2, Plus, Trash2 } from 'lucide-react'
+import { CheckCircle, ChevronRight, Copy, Edit2, Gift, Plus, Trash2 } from 'lucide-react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -13,8 +13,23 @@ import { isGiftListCurrent } from '../../utils/giftDisplay'
 
 const publicUrl = (shareCode) => `${window.location.origin}/g/${shareCode}`
 
+const getCount = (list, keys) => {
+  for (const key of keys) {
+    if (list[key] !== undefined && list[key] !== null) return Number(list[key])
+  }
+  return null
+}
+
+const countGiftItems = (items) => {
+  const currentItems = items.filter((item) => item.is_archived !== true)
+  const reserved = currentItems.filter((item) => Number(item.quantity_remaining ?? item.quantity ?? 0) === 0 && Number(item.quantity || 0) > 0).length
+
+  return { reserved, total: currentItems.length }
+}
+
 const GiftList = () => {
   const [lists, setLists] = useState([])
+  const [giftCounts, setGiftCounts] = useState({})
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -31,7 +46,24 @@ const GiftList = () => {
     try {
       const params = searchTerm ? { search: searchTerm } : undefined
       const response = view === 'friends' ? await giftService.listFriendLists(params) : await giftService.listLists(params)
-      setLists(getListData(response))
+      const nextLists = getListData(response)
+      setLists(nextLists)
+      const nextCounts = await Promise.all(nextLists.map(async (list) => {
+        const total = getCount(list, ['total_items', 'items_count', 'item_count'])
+        const reserved = getCount(list, ['peeled_items', 'reserved_items', 'reserved_count'])
+        if (total !== null && reserved !== null) return [list.id, { reserved, total }]
+
+        try {
+          const itemsResponse = view === 'friends'
+            ? await giftService.listPublicItems(list.share_code)
+            : await giftService.listItems(list.id)
+          const items = getListData(itemsResponse)
+          return [list.id, countGiftItems(items)]
+        } catch {
+          return [list.id, { reserved: reserved ?? 0, total: total ?? 0 }]
+        }
+      }))
+      setGiftCounts(Object.fromEntries(nextCounts))
     } catch (err) {
       setError(getErrorMessage(err, 'Failed to load gift lists'))
     } finally {
@@ -82,13 +114,13 @@ const GiftList = () => {
   if (error) return <RetryState message={error} onRetry={loadLists} />
 
   const visibleLists = lists.filter((list) => (status === 'current' ? isGiftListCurrent(list) : !isGiftListCurrent(list)))
-  const listLabel = view === 'friends' ? 'FRIENDS' : status === 'current' ? 'CURRENT & UPCOMING' : 'PREVIOUS'
+  const listLabel = view === 'friends' ? 'Friends' : status === 'current' ? 'Current and upcoming' : 'Previous'
 
   return (
     <section className="wish-page">
       <div className="wish-hero">
-        <h1>Wish Lists</h1>
-        <p>Browse your lists and those shared by friends</p>
+        <h1>Your lists</h1>
+        <p>Keep your wishes together and see what your friends have shared.</p>
       </div>
 
       {notice ? createPortal(
@@ -101,7 +133,7 @@ const GiftList = () => {
       <div className="wish-toolbar">
         <div className="wish-toolbar__segments">
           <div className="segmented-control">
-            <button className={view === 'mine' ? 'active-pink' : ''} onClick={() => selectView('mine')} type="button">My lists</button>
+            <button className={view === 'mine' ? 'active-pink' : ''} onClick={() => selectView('mine')} type="button">Your lists</button>
             <button className={view === 'friends' ? 'active-pink' : ''} onClick={() => selectView('friends')} type="button">Friends</button>
           </div>
           <div className="segmented-control">
@@ -111,7 +143,7 @@ const GiftList = () => {
         </div>
 
         <Link to="/lists/new" className="wish-create-button">
-          <Plus size={20} /> New Wish List
+          <Plus size={20} /> New list
         </Link>
       </div>
 
@@ -139,22 +171,26 @@ const GiftList = () => {
               {list.cover_image_url ? <img alt="" className="wish-list-card__cover" src={list.cover_image_url} /> : null}
               <div className="wish-list-card__overlay" />
               <div className="wish-list-card__identity">
-                <div className="wish-list-card__avatar">
-                  <img alt="" src={list.cover_image_url || 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=180&q=80'} />
+                <div className={`wish-list-card__avatar${list.cover_image_url ? '' : ' wish-list-card__avatar--placeholder'}`}>
+                  {list.cover_image_url ? <img alt="" src={list.cover_image_url} /> : <Gift aria-hidden="true" size={24} />}
                   {isGiftListCurrent(list) && (
                     <div className="wish-list-card__badge">
-                      <CheckCircle size={14} color="#f472b6" />
+                      <CheckCircle size={14} color="var(--color-pink)" />
                     </div>
                   )}
                 </div>
                 <div className="wish-list-card__text">
                   <h2>{list.title}</h2>
-                  <p>{view === 'friends' ? 'By Friend' : 'By You'}</p>
+                  <p>{view === 'friends' ? 'Shared with you' : 'Yours'}</p>
                 </div>
               </div>
 
+              <p className="wish-list-card__stats">
+                {giftCounts[list.id]?.reserved ?? 0} of {giftCounts[list.id]?.total ?? 0} gifts reserved
+              </p>
+
               <div aria-label={`Actions for ${list.title}`} className="wish-list-card__actions" role="group">
-                <button className="wish-icon-action" onClick={() => copyLink(list.share_code)} title="Copy Public Link" type="button">
+                <button className="wish-icon-action" onClick={() => copyLink(list.share_code)} title="Copy link" type="button">
                   <Copy size={16} />
                 </button>
                 {view === 'mine' ? (
@@ -168,7 +204,7 @@ const GiftList = () => {
                   </>
                 ) : null}
                 <Link className="wish-card-button" to={view === 'friends' ? `/g/${list.share_code}` : `/lists/${list.id}`}>
-                  {view === 'friends' ? 'Open Public List' : 'View Wish List'} <ChevronRight size={18} />
+                  {view === 'friends' ? 'Open shared list' : 'View list'} <ChevronRight size={18} />
                 </Link>
               </div>
             </article>
@@ -178,7 +214,7 @@ const GiftList = () => {
 
       <ConfirmDialog 
         open={Boolean(deleteId)} 
-        title="Delete Gift List" 
+        title="Delete this list"
         message="Are you sure you want to delete this gift list? This action cannot be undone."
         onConfirm={confirmDelete}
         onCancel={() => setDeleteId(null)}

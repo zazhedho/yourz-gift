@@ -1,0 +1,591 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T04:13:29+00:00",
+  "title": "Design System: Yourz Gift",
+  "extensions": {
+    "colorMeta": {
+      "violet": {
+        "role": "primary",
+        "displayName": "Backing-Sheet Violet",
+        "canonical": "oklch(41.5% 0.215 285)",
+        "tonalRamp": [
+          "oklch(15% 0.113 285)",
+          "oklch(26% 0.170 285)",
+          "oklch(37% 0.206 285)",
+          "oklch(48% 0.215 285)",
+          "oklch(60% 0.212 285)",
+          "oklch(72% 0.178 285)",
+          "oklch(84% 0.119 285)",
+          "oklch(95% 0.042 285)"
+        ]
+      },
+      "violet-dark": {
+        "role": "primary",
+        "displayName": "Night Violet",
+        "canonical": "oklch(32.2% 0.170 285)",
+        "tonalRamp": [
+          "oklch(15% 0.099 285)",
+          "oklch(26% 0.150 285)",
+          "oklch(37% 0.170 285)",
+          "oklch(48% 0.170 285)",
+          "oklch(60% 0.170 285)",
+          "oklch(72% 0.157 285)",
+          "oklch(84% 0.105 285)",
+          "oklch(95% 0.037 285)"
+        ]
+      },
+      "violet-light": {
+        "role": "primary",
+        "displayName": "Pale Violet Wash",
+        "canonical": "oklch(94.3% 0.031 298)",
+        "tonalRamp": [
+          "oklch(15% 0.031 298)",
+          "oklch(26% 0.031 298)",
+          "oklch(37% 0.031 298)",
+          "oklch(48% 0.031 298)",
+          "oklch(60% 0.031 298)",
+          "oklch(72% 0.031 298)",
+          "oklch(84% 0.031 298)",
+          "oklch(95% 0.028 298)"
+        ]
+      },
+      "violet-edge": {
+        "role": "primary",
+        "displayName": "Score-Line Violet",
+        "canonical": "oklch(48.1% 0.187 289)",
+        "tonalRamp": [
+          "oklch(15% 0.095 289)",
+          "oklch(26% 0.144 289)",
+          "oklch(37% 0.175 289)",
+          "oklch(48% 0.187 289)",
+          "oklch(60% 0.180 289)",
+          "oklch(72% 0.151 289)",
+          "oklch(84% 0.101 289)",
+          "oklch(95% 0.036 289)"
+        ]
+      },
+      "violet-copy": {
+        "role": "primary",
+        "displayName": "Violet Copy",
+        "canonical": "oklch(94.8% 0.029 299)",
+        "tonalRamp": [
+          "oklch(15% 0.029 299)",
+          "oklch(26% 0.029 299)",
+          "oklch(37% 0.029 299)",
+          "oklch(48% 0.029 299)",
+          "oklch(60% 0.029 299)",
+          "oklch(72% 0.029 299)",
+          "oklch(84% 0.029 299)",
+          "oklch(95% 0.028 299)"
+        ]
+      },
+      "violet-surface": {
+        "role": "primary",
+        "displayName": "Violet Surface",
+        "canonical": "oklch(95.1% 0.018 303)",
+        "tonalRamp": [
+          "oklch(15% 0.018 303)",
+          "oklch(26% 0.018 303)",
+          "oklch(37% 0.018 303)",
+          "oklch(48% 0.018 303)",
+          "oklch(60% 0.018 303)",
+          "oklch(72% 0.018 303)",
+          "oklch(84% 0.018 303)",
+          "oklch(95% 0.018 303)"
+        ]
+      },
+      "pink": {
+        "role": "secondary",
+        "displayName": "Hot Sticker Pink",
+        "canonical": "oklch(69.5% 0.223 355)",
+        "tonalRamp": [
+          "oklch(15% 0.134 355)",
+          "oklch(26% 0.202 355)",
+          "oklch(37% 0.223 355)",
+          "oklch(48% 0.223 355)",
+          "oklch(60% 0.223 355)",
+          "oklch(72% 0.212 355)",
+          "oklch(84% 0.141 355)",
+          "oklch(95% 0.050 355)"
+        ]
+      },
+      "pink-dark": {
+        "role": "secondary",
+        "displayName": "Deep Raspberry",
+        "canonical": "oklch(48.2% 0.188 359)",
+        "tonalRamp": [
+          "oklch(15% 0.096 359)",
+          "oklch(26% 0.145 359)",
+          "oklch(37% 0.175 359)",
+          "oklch(48% 0.188 359)",
+          "oklch(60% 0.181 359)",
+          "oklch(72% 0.152 359)",
+          "oklch(84% 0.101 359)",
+          "oklch(95% 0.036 359)"
+        ]
+      },
+      "pink-light": {
+        "role": "secondary",
+        "displayName": "Pink Tint",
+        "canonical": "oklch(91.0% 0.056 348)",
+        "tonalRamp": [
+          "oklch(15% 0.056 348)",
+          "oklch(26% 0.056 348)",
+          "oklch(37% 0.056 348)",
+          "oklch(48% 0.056 348)",
+          "oklch(60% 0.056 348)",
+          "oklch(72% 0.056 348)",
+          "oklch(84% 0.056 348)",
+          "oklch(95% 0.033 348)"
+        ]
+      },
+      "lilac": {
+        "role": "tertiary",
+        "displayName": "Lilac Fill",
+        "canonical": "oklch(90.1% 0.056 299)",
+        "tonalRamp": [
+          "oklch(15% 0.056 299)",
+          "oklch(26% 0.056 299)",
+          "oklch(37% 0.056 299)",
+          "oklch(48% 0.056 299)",
+          "oklch(60% 0.056 299)",
+          "oklch(72% 0.056 299)",
+          "oklch(84% 0.056 299)",
+          "oklch(95% 0.030 299)"
+        ]
+      },
+      "blush": {
+        "role": "tertiary",
+        "displayName": "Blush Fill",
+        "canonical": "oklch(94.2% 0.035 348)",
+        "tonalRamp": [
+          "oklch(15% 0.035 348)",
+          "oklch(26% 0.035 348)",
+          "oklch(37% 0.035 348)",
+          "oklch(48% 0.035 348)",
+          "oklch(60% 0.035 348)",
+          "oklch(72% 0.035 348)",
+          "oklch(84% 0.035 348)",
+          "oklch(95% 0.031 348)"
+        ]
+      },
+      "butter": {
+        "role": "tertiary",
+        "displayName": "Butter Fill",
+        "canonical": "oklch(96.0% 0.040 83)",
+        "tonalRamp": [
+          "oklch(15% 0.040 83)",
+          "oklch(26% 0.040 83)",
+          "oklch(37% 0.040 83)",
+          "oklch(48% 0.040 83)",
+          "oklch(60% 0.040 83)",
+          "oklch(72% 0.040 83)",
+          "oklch(84% 0.040 83)",
+          "oklch(95% 0.040 83)"
+        ]
+      },
+      "butter-ink": {
+        "role": "tertiary",
+        "displayName": "Butter Ink",
+        "canonical": "oklch(45.5% 0.094 81)",
+        "tonalRamp": [
+          "oklch(15% 0.048 81)",
+          "oklch(26% 0.073 81)",
+          "oklch(37% 0.088 81)",
+          "oklch(48% 0.094 81)",
+          "oklch(60% 0.091 81)",
+          "oklch(72% 0.076 81)",
+          "oklch(84% 0.051 81)",
+          "oklch(95% 0.018 81)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Deep Ink",
+        "canonical": "oklch(22.1% 0.100 289)",
+        "tonalRamp": [
+          "oklch(15% 0.074 289)",
+          "oklch(26% 0.100 289)",
+          "oklch(37% 0.100 289)",
+          "oklch(48% 0.100 289)",
+          "oklch(60% 0.100 289)",
+          "oklch(72% 0.100 289)",
+          "oklch(84% 0.078 289)",
+          "oklch(95% 0.028 289)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "oklch(41.7% 0.073 298)",
+        "tonalRamp": [
+          "oklch(15% 0.038 298)",
+          "oklch(26% 0.058 298)",
+          "oklch(37% 0.070 298)",
+          "oklch(48% 0.073 298)",
+          "oklch(60% 0.072 298)",
+          "oklch(72% 0.061 298)",
+          "oklch(84% 0.041 298)",
+          "oklch(95% 0.014 298)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Plum",
+        "canonical": "oklch(47.8% 0.054 301)",
+        "tonalRamp": [
+          "oklch(15% 0.028 301)",
+          "oklch(26% 0.042 301)",
+          "oklch(37% 0.051 301)",
+          "oklch(48% 0.054 301)",
+          "oklch(60% 0.052 301)",
+          "oklch(72% 0.044 301)",
+          "oklch(84% 0.029 301)",
+          "oklch(95% 0.010 301)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(99.5% 0.003 49)",
+        "tonalRamp": [
+          "oklch(15% 0.003 49)",
+          "oklch(26% 0.003 49)",
+          "oklch(37% 0.003 49)",
+          "oklch(48% 0.003 49)",
+          "oklch(60% 0.003 49)",
+          "oklch(72% 0.003 49)",
+          "oklch(84% 0.003 49)",
+          "oklch(95% 0.003 49)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "oklch(98.1% 0.011 303)",
+        "tonalRamp": [
+          "oklch(15% 0.011 303)",
+          "oklch(26% 0.011 303)",
+          "oklch(37% 0.011 303)",
+          "oklch(48% 0.011 303)",
+          "oklch(60% 0.011 303)",
+          "oklch(72% 0.011 303)",
+          "oklch(84% 0.011 303)",
+          "oklch(95% 0.011 303)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(88.8% 0.037 301)",
+        "tonalRamp": [
+          "oklch(15% 0.037 301)",
+          "oklch(26% 0.037 301)",
+          "oklch(37% 0.037 301)",
+          "oklch(48% 0.037 301)",
+          "oklch(60% 0.037 301)",
+          "oklch(72% 0.037 301)",
+          "oklch(84% 0.037 301)",
+          "oklch(95% 0.017 301)"
+        ]
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "Control Border",
+        "canonical": "oklch(82.5% 0.049 301)",
+        "tonalRamp": [
+          "oklch(15% 0.043 301)",
+          "oklch(26% 0.049 301)",
+          "oklch(37% 0.049 301)",
+          "oklch(48% 0.049 301)",
+          "oklch(60% 0.049 301)",
+          "oklch(72% 0.049 301)",
+          "oklch(84% 0.045 301)",
+          "oklch(95% 0.016 301)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Kiss-Cut White",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(37% 0.000 90)",
+          "oklch(48% 0.000 90)",
+          "oklch(60% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "danger": {
+        "role": "neutral",
+        "displayName": "Error Wine",
+        "canonical": "oklch(47.5% 0.159 11)",
+        "tonalRamp": [
+          "oklch(15% 0.081 11)",
+          "oklch(26% 0.122 11)",
+          "oklch(37% 0.148 11)",
+          "oklch(48% 0.159 11)",
+          "oklch(60% 0.153 11)",
+          "oklch(72% 0.128 11)",
+          "oklch(84% 0.086 11)",
+          "oklch(95% 0.030 11)"
+        ]
+      },
+      "success": {
+        "role": "neutral",
+        "displayName": "Thank-You Green",
+        "canonical": "oklch(46.8% 0.091 164)",
+        "tonalRamp": [
+          "oklch(15% 0.047 164)",
+          "oklch(26% 0.071 164)",
+          "oklch(37% 0.086 164)",
+          "oklch(48% 0.091 164)",
+          "oklch(60% 0.088 164)",
+          "oklch(72% 0.074 164)",
+          "oklch(84% 0.049 164)",
+          "oklch(95% 0.017 164)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing hero headline only, white on violet."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page-header titles on the violet sheet."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Gift and list names on stickers; panel and dialog titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text and UI copy."
+      },
+      "label": {
+        "displayName": "Printed Label",
+        "purpose": "Price, quantity, priority, stat captions; constant small scale, tabular numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 12px 28px color-mix(in srgb, var(--color-violet-dark) 12%, transparent), 0 3px 8px color-mix(in srgb, var(--color-violet-dark) 8%, transparent)",
+        "purpose": "Paper surfaces, panels, menus, toasts."
+      },
+      {
+        "name": "sticker",
+        "value": "0 8px 18px color-mix(in srgb, var(--color-violet-dark) 12%, transparent), 0 14px 28px color-mix(in srgb, var(--color-ink) 20%, transparent)",
+        "purpose": "Gift stickers, sample stickers, hero media, avatar."
+      },
+      {
+        "name": "button-lift",
+        "value": "0 6px 15px rgba(35, 8, 79, .2)",
+        "purpose": "Buttons at rest; 0 9px 20px rgba(35,8,79,.24) on hover, 0 3px 9px on press."
+      },
+      {
+        "name": "header-scrolled",
+        "value": "0 8px 20px rgba(32, 10, 84, .18)",
+        "purpose": "Sticky header once scrolled."
+      },
+      {
+        "name": "die-cut-drop",
+        "value": "drop-shadow(0 8px 7px rgb(24 8 60 / .24))",
+        "purpose": "filter on the wrapper of clipped stickers so the shadow follows the cut."
+      }
+    ],
+    "motion": [
+      {
+        "name": "sticker-peel",
+        "value": "400ms cubic-bezier(.19, 1, .22, 1)",
+        "purpose": "Separate peel layer over the reserved item: clip-path folds back from the bottom-right corner (origin 100% 100%), lifts to translate(38px,-32px), tilts to 17deg and fades out (the layer uses the card's fill, border and radius properties and shows the gift name centred in Bricolage 800 at 20px; clipped to the card on the public list), revealing the 3px dashed ghost. The layer is not rendered under prefers-reduced-motion."
+      },
+      {
+        "name": "ambient-float",
+        "value": "6.8-9.8s ease-in-out infinite, staggered negative delays",
+        "purpose": "Floating hero stickers: rise 20px with 3px drift, +3deg turn, scale 1.04 and a deeper drop-shadow at 50%; static under prefers-reduced-motion."
+      },
+      {
+        "name": "state-transition",
+        "value": "160ms ease",
+        "purpose": "Button background and shadow changes."
+      }
+    ],
+    "effects": [
+      {
+        "name": "hero-photo",
+        "value": "filter: blur(40px) brightness(.82) saturate(1.3); transform: scale(1.2); opacity: .95",
+        "purpose": "Cover or avatar photo filling list and profile heroes."
+      },
+      {
+        "name": "hero-copy-scrim",
+        "value": "linear-gradient(90deg, color-mix(in srgb, var(--color-violet-dark) 68%, transparent) 0%, color-mix(in srgb, var(--color-violet-dark) 60%, transparent) 38%, transparent 64%); 180deg top-down under 780px",
+        "purpose": "Darkens only the copy side of a photo hero; dots layered on top."
+      },
+      {
+        "name": "masked-gloss",
+        "value": "linear-gradient(118deg, transparent 26%, rgb(255 255 255 / .2) 39%, rgb(255 255 255 / .04) 52%, transparent 67%); mask-image: linear-gradient(180deg, transparent 0, #000 13%, #000 70%, transparent 96%)",
+        "purpose": "Diagonal sheen on live stickers (peaks at .32 on landing stickers); removed on ghosts."
+      },
+      {
+        "name": "score-line",
+        "value": "1px dashed rgb(255 255 255 / .16-.18), inset 11-12px, radius 21px",
+        "purpose": "Kiss-cut score line inside the backing on gift grids and the sticker strip."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "780px"
+      },
+      {
+        "name": "phone",
+        "value": "540px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pink sticker button with ink text; every primary action.",
+      "html": "<button class=\"ds-btn-primary\">Create your list</button>",
+      "css": ".ds-btn-primary { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 2px solid #fff; border-radius: 15px; font-family: var(--font-body, Figtree, sans-serif); font-weight: 800; line-height: 1.2; cursor: pointer; transition: background-color .16s ease, box-shadow .16s ease; background: var(--color-pink, #ff4fa3); color: var(--color-ink, #1c0b45); box-shadow: 0 6px 15px rgba(35,8,79,.2); } .ds-btn-primary:hover { background: color-mix(in srgb, #ff4fa3 70%, #fff); box-shadow: 0 9px 20px rgba(35,8,79,.24); } .ds-btn-primary:active { box-shadow: 0 3px 9px rgba(35,8,79,.2); } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-focus, #ff4fa3); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Violet fill, white text; secondary actions.",
+      "html": "<button class=\"ds-btn-secondary\">Share list</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 2px solid #fff; border-radius: 15px; font-family: var(--font-body, Figtree, sans-serif); font-weight: 800; line-height: 1.2; cursor: pointer; transition: background-color .16s ease, box-shadow .16s ease; border-color: var(--color-violet, #4a1fb8); background: var(--color-violet, #4a1fb8); color: #fff; box-shadow: 0 6px 15px rgba(35,8,79,.2); } .ds-btn-secondary:hover { background: var(--color-violet-dark, #321184); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--color-focus, #ff4fa3); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "White, hairline-bordered, flat; cancel and tertiary actions.",
+      "html": "<button class=\"ds-btn-ghost\">Cancel</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 2px solid #fff; border-radius: 15px; font-family: var(--font-body, Figtree, sans-serif); font-weight: 800; line-height: 1.2; cursor: pointer; transition: background-color .16s ease, box-shadow .16s ease; border-color: var(--color-line, #ded5ef); background: #fff; color: var(--color-ink, #1c0b45); } .ds-btn-ghost:hover { background: var(--color-violet-light, #eee8ff); } .ds-btn-ghost:focus-visible { outline: 3px solid var(--color-focus, #ff4fa3); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field with violet-grey border and label above.",
+      "html": "<label class=\"ds-field\"><span>Your name</span><input class=\"ds-input\" placeholder=\"So they know who to thank\" /></label>",
+      "css": ".ds-field { display: grid; gap: 7px; font-family: var(--font-body, Figtree, sans-serif); } .ds-field > span { color: var(--color-ink, #1c0b45); font-size: 14px; font-weight: 700; } .ds-input { width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid #cbbfe1; border-radius: 14px; background: #fff; color: var(--color-ink, #1c0b45); font: inherit; } .ds-input::placeholder { color: #625677; } .ds-input:focus-visible { outline: 3px solid var(--color-focus, #ff4fa3); outline-offset: 3px; }"
+    },
+    {
+      "name": "App Header",
+      "kind": "nav",
+      "refersTo": "backing-sheet",
+      "description": "Sticky violet dotted header with logo tile and outline triggers.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__brand\" href=\"#\"><span class=\"ds-nav__mark\"></span>Yourz <em>Gift</em></a><div class=\"ds-nav__links\"><button class=\"ds-nav__trigger\">My lists</button><button class=\"ds-nav__trigger\">Received</button></div></nav>",
+      "css": ".ds-nav { display: flex; min-height: 76px; align-items: center; gap: 24px; padding: 10px 24px; background-color: var(--color-violet, #4a1fb8); background-image: radial-gradient(rgba(255,255,255,.1) 1px, transparent 1px); background-size: 20px 20px; color: #fff; font-family: var(--font-body, Figtree, sans-serif); } .ds-nav__brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-family: var(--font-display, 'Bricolage Grotesque', sans-serif); font-size: 23px; font-weight: 800; letter-spacing: -.04em; } .ds-nav__brand em { color: #ffd3e8; font-style: normal; } .ds-nav__mark { width: 42px; height: 42px; border-radius: 14px; background: #fff; box-shadow: 0 5px 12px rgba(25,5,70,.18); } .ds-nav__links { display: flex; gap: 12px; } .ds-nav__trigger { min-height: 42px; padding: 0 13px; border: 1px solid rgba(255,255,255,.3); border-radius: 13px; background: rgba(255,255,255,.1); color: #fff; font: inherit; font-weight: 700; cursor: pointer; } .ds-nav__trigger:hover { background: rgba(255,255,255,.2); } .ds-nav__trigger:focus-visible { outline: 3px solid var(--color-focus, #ff4fa3); outline-offset: 3px; }"
+    },
+    {
+      "name": "Segmented Filter",
+      "kind": "chip",
+      "refersTo": "segment-active",
+      "description": "Track of segments; active filter is pink with ink text.",
+      "html": "<div class=\"ds-seg\"><button class=\"is-active\">Active</button><button>Archived</button></div>",
+      "css": ".ds-seg { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid #ded5ef; border-radius: 14px; background: #f1ecf9; font-family: var(--font-body, Figtree, sans-serif); } .ds-seg button { min-height: 38px; padding: 0 13px; border: 0; border-radius: 10px; background: transparent; color: #51436f; font: inherit; font-weight: 700; cursor: pointer; } .ds-seg button:hover { background: #fff; } .ds-seg button.is-active { background: #ff4fa3; color: #1c0b45; } .ds-seg button:focus-visible { outline: 3px solid var(--color-focus, #ff4fa3); outline-offset: 3px; }"
+    },
+    {
+      "name": "Gift Sticker",
+      "kind": "card",
+      "refersTo": "sticker",
+      "description": "Compact live gift: candy fill, 6px kiss-cut border, masked gloss, notched status corner tab, inline action chips.",
+      "html": "<article class=\"ds-sticker\"><div class=\"ds-sticker__status\"><span class=\"ds-sticker__tab\">1 of 2 left</span></div><div class=\"ds-sticker__body\"><div class=\"ds-sticker__art\"><svg width=\"34\" height=\"34\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\"/><path d=\"M12 8v13\"/><path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\"/><path d=\"M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5\"/></svg></div><div><h3>Wooden stacking rings</h3><div class=\"ds-labels\"><span>IDR 250.000</span><span>Qty 2</span><span>Priority 1</span></div></div></div><div class=\"ds-sticker__footer\"><button>Edit</button><button>Reservations</button></div></article>",
+      "css": ".ds-sticker { position: relative; isolation: isolate; width: 320px; border: 6px solid #fff; border-radius: 22px; background: #e3d7ff; box-shadow: 0 8px 18px rgba(36,12,83,.12), 0 14px 28px rgba(24,7,62,.2); color: #1c0b45; font-family: var(--font-body, Figtree, sans-serif); } .ds-sticker::before { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: linear-gradient(118deg, transparent 26%, rgba(255,255,255,.2) 39%, rgba(255,255,255,.04) 52%, transparent 67%); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 13%, #000 70%, transparent 96%); mask-image: linear-gradient(180deg, transparent 0, #000 13%, #000 70%, transparent 96%); content: ''; } .ds-sticker__status { padding: 2px 7px; } .ds-sticker__tab { display: inline-flex; min-height: 21px; align-items: center; padding: 3px 9px; clip-path: polygon(0 0, 100% 0, 100% 100%, 9px 100%, 0 calc(100% - 9px)); background: rgba(255,255,255,.78); font-size: 11px; font-weight: 800; } .ds-sticker__body { display: grid; grid-template-columns: 72px 1fr; gap: 11px; padding: 2px 10px 0; } .ds-sticker__art { display: grid; width: 72px; height: 72px; place-items: center; border: 3px solid #fff; border-radius: 15px; background: rgba(255,255,255,.56); color: #4a1fb8; } .ds-sticker h3 { margin: 0 0 4px; font-family: var(--font-display, 'Bricolage Grotesque', sans-serif); font-size: 18px; font-weight: 800; line-height: 1.15; letter-spacing: -.035em; } .ds-labels { display: flex; flex-wrap: wrap; gap: 4px; } .ds-labels span { padding: 2px 6px; border: 1px solid rgba(28,11,69,.18); border-radius: 7px; background: rgba(255,255,255,.74); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-sticker__footer { display: flex; gap: 6px; padding: 5px 9px 8px; } .ds-sticker__footer button { min-height: 29px; padding: 4px 8px; border: 1px solid rgba(28,11,69,.16); border-radius: 9px; background: #fff; color: #321184; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; } .ds-sticker__footer button:hover { background: #eee8ff; } .ds-sticker__footer button:focus-visible { outline: 3px solid var(--color-focus, #ff4fa3); outline-offset: 3px; }"
+    },
+    {
+      "name": "Reserved Ghost",
+      "kind": "custom",
+      "refersTo": "sticker-reserved",
+      "description": "Taken gift: 3px dashed white outline left on the violet sheet, with the inset score line on the backing.",
+      "html": "<div class=\"ds-ghost-sheet\"><article class=\"ds-ghost\"><div class=\"ds-ghost__art\"><svg width=\"34\" height=\"34\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\"/><path d=\"M12 8v13\"/><path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\"/><path d=\"M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5\"/></svg></div><div><h3>Night-light moon</h3><p>Reserved by Aunt Rina</p></div></article></div>",
+      "css": ".ds-ghost-sheet { position: relative; isolation: isolate; padding: 18px; border: 1px solid #6040be; border-radius: 26px; background-color: var(--color-violet, #4a1fb8); background-image: radial-gradient(rgba(255,255,255,.1) 1px, transparent 1px); background-size: 20px 20px; } .ds-ghost-sheet::before { position: absolute; z-index: -1; inset: 11px; border: 1px dashed rgba(255,255,255,.16); border-radius: 21px; content: ''; } .ds-ghost { display: grid; width: 320px; grid-template-columns: 72px 1fr; gap: 11px; padding: 12px; border: 3px dashed rgba(255,255,255,.94); border-radius: 22px; background: transparent; color: #fff; font-family: var(--font-body, Figtree, sans-serif); } .ds-ghost__art { display: grid; width: 72px; height: 72px; place-items: center; border: 3px solid rgba(255,255,255,.35); border-radius: 15px; opacity: .38; } .ds-ghost h3 { margin: 0 0 6px; font-family: var(--font-display, 'Bricolage Grotesque', sans-serif); font-size: 18px; font-weight: 800; letter-spacing: -.035em; } .ds-ghost p { margin: 0; font-size: 13px; }"
+    },
+    {
+      "name": "List Placeholder",
+      "kind": "custom",
+      "refersTo": "list-placeholder",
+      "description": "Blush sticker tile shown for a list with no cover.",
+      "html": "<div class=\"ds-list-ph\"><svg width=\"34\" height=\"34\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\"/><path d=\"M12 8v13\"/><path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\"/><path d=\"M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5\"/></svg></div>",
+      "css": ".ds-list-ph { display: grid; width: 54px; height: 54px; place-items: center; border: 3px solid #fff; border-radius: 17px; background: #ffe3f0; box-shadow: 0 5px 12px rgba(28,11,69,.12); color: #4a1fb8; } .ds-list-ph svg { width: 26px; height: 26px; }"
+    },
+    {
+      "name": "Floating Sticker",
+      "kind": "custom",
+      "refersTo": "sticker",
+      "description": "Ambient mini die-cut heart on the violet hero: wide white cut line, candy fill, gloss stroke, contour shadow, slow float.",
+      "html": "<div class=\"ds-float-sheet\"><span class=\"ds-float\"><svg aria-hidden=\"true\" viewBox=\"0 0 48 48\"><path d=\"M24 42 8.5 27.4C-1.2 18.2 5.2 6.4 14.1 7.7 18.7 8.4 22 11.6 24 15.5 26 11.6 29.3 8.4 33.9 7.7c8.9-1.3 15.3 10.5 5.6 19.7Z\" fill=\"#fff\" stroke=\"#fff\" stroke-linejoin=\"round\" stroke-width=\"9.5\"/><path d=\"M24 42 8.5 27.4C-1.2 18.2 5.2 6.4 14.1 7.7 18.7 8.4 22 11.6 24 15.5 26 11.6 29.3 8.4 33.9 7.7c8.9-1.3 15.3 10.5 5.6 19.7Z\" fill=\"#e3d7ff\"/><path d=\"M13 14c3.2-3.6 7-4.8 11-4.4\" fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-width=\"2.4\"/></svg></span></div>",
+      "css": ".ds-float-sheet { display: grid; width: 200px; height: 140px; place-items: center; border-radius: 22px; background-color: var(--color-violet, #4a1fb8); background-image: radial-gradient(rgba(255,255,255,.1) 1px, transparent 1px); background-size: 20px 20px; } .ds-float { display: block; width: 48px; height: 48px; transform: rotate(9deg); filter: drop-shadow(0 8px 18px rgb(50 17 132 / .12)) drop-shadow(0 14px 28px rgb(28 11 69 / .2)); animation: ds-float 7.4s ease-in-out infinite; } .ds-float svg { display: block; width: 100%; height: 100%; overflow: visible; } @keyframes ds-float { 50% { transform: translate3d(3px, -20px, 0) rotate(12deg) scale(1.04); } } @media (prefers-reduced-motion: reduce) { .ds-float { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sticker Sheet",
+    "overview": "Every gift list is a sheet of stickers and every gift is one die-cut sticker on it. The ground is a saturated violet backing sheet with a faint dot texture; gifts sit on it as glossy lilac, blush and butter stickers with a thick white kiss-cut border, a masked diagonal gloss and a soft drop shadow, and faint dashed kiss-cut score lines run across the backing. When a guest reserves a gift the sticker peels away and what remains is a dashed white ghost outline on the backing, so \"already taken\" is visible at a glance and nobody buys twice.\n\nThe world is bright and personal rather than commercial. Violet carries structure (headers, hero sheets, the item grid's backing); hot pink is the one action color and the \"last one\" alarm; deep ink carries all text on light fills. Owner screens (Operate) keep stickers upright and dense; the landing and the public guest list (Persuade) may tilt them a few degrees. Small printed labels for price, quantity and priority stay at a constant small scale, like the print on a real sticker.\n\nThis world replaced an earlier pastel violet-to-pink gradient look with bubbles and three equal feature cards; that look is rejected.",
+    "keyCharacteristics": [
+      "Violet dotted backing sheet as the ground of every hero, page header and gift grid, with dashed score lines inset on the backing.",
+      "White kiss-cut borders (6-7px on stickers and dialogs, 2px on buttons and flat surfaces).",
+      "Pink buttons with ink text, outlined in white like a sticker.",
+      "Reserved state as a 3px dashed white ghost outline, never a greyed-out card.",
+      "Bricolage Grotesque heavy display over Figtree UI text; tabular numerals throughout.",
+      "A few mini die-cut stickers drift slowly in the violet heroes, behind the content."
+    ],
+    "rules": [
+      {
+        "name": "The Ink-on-Pink Rule",
+        "body": "Pink fills always carry ink (#1c0b45) text. White on pink is never used.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sheet Is Violet Rule",
+        "body": "Any area that holds stickers or introduces a page is the violet dotted sheet: white dots at 9-12% alpha (`radial-gradient(... 1px, transparent 1px)`) on a 19-22px grid over violet. When a list or profile has a cover or avatar photo, it fills the hero almost opaque (95%), blurred 40px, scaled 1.2, darkened to 82% and saturated 130%. A scrim darkens only the copy side, not the whole photo: Night Violet at 68% fading to 60% by 38% and clear by 64% (left to right on desktop; top to bottom on phones, clearing at the bottom), with the dot texture over everything. Gradients between violet and pink are not part of this world.",
+        "section": "colors"
+      },
+      {
+        "name": "The Constant Print Rule",
+        "body": "Price, quantity and priority labels stay at 11-12px with tabular numerals on every sticker size and viewport; they never scale up with the sticker or shrink below 11px.",
+        "section": "typography"
+      },
+      {
+        "name": "The Heavy Names Rule",
+        "body": "Gift names and list names use the display face at 800; everything a user reads to act uses Figtree.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ghost Has No Shadow Rule",
+        "body": "Reserved items drop fill and shadow and become a 3px dashed white outline on the violet sheet.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put every page introduction and every grid of gifts on the violet dotted sheet.",
+      "Do give every live gift a 6-7px white kiss-cut border, a candy fill, the masked gloss and the sticker shadow.",
+      "Do cut landing and story stickers into their subject's silhouette, and use a drop-shadow filter on any clipped sticker.",
+      "Do show taken gifts as a 3px dashed white ghost on the sheet, with no fill and no shadow.",
+      "Do use pink only for primary actions, the active filter, focus and the \"last one\" state, always with ink text.",
+      "Do keep printed labels at 11-12px with tabular numerals regardless of sticker size.",
+      "Do state list and profile counts as one printed line (\"1 of 4 gifts reserved · 3 still available\"), not metric tiles.",
+      "Do tilt stickers (-4deg to 5deg) only on the landing and public guest list."
+    ],
+    "donts": [
+      "Don't use violet-to-pink gradients, gradient bubbles, or a row of three equal flat feature cards; a sequence of three is told with differently shaped, tilted stickers on a backing strip.",
+      "Don't put white text on pink.",
+      "Don't grey out reserved gifts in place; they leave the sheet as a ghost.",
+      "Don't use neutral grey or hard-edged offset shadows; shadows are soft and violet-tinted.",
+      "Don't rotate gift stickers on owner screens, where they must stay scannable (ambient floating stickers in heroes are exempt).",
+      "Don't let ambient stickers overlap or sit above content; they stay in the margins, few in number, and still under reduced motion."
+    ]
+  }
+}

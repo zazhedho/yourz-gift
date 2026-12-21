@@ -47,7 +47,7 @@ describe('Friends', () => {
 
     await screen.findByText('Jane Friend')
     await userEvent.type(screen.getByLabelText(/friend email/i), 'new@example.com')
-    await userEvent.click(screen.getByRole('button', { name: /send invitation/i }))
+    await userEvent.click(screen.getByRole('button', { name: /send invite/i }))
 
     expect(giftService.requestFriend).toHaveBeenCalledWith({ email: 'new@example.com' })
     await waitFor(() => expect(screen.getByText('Friend request sent')).toBeInTheDocument())

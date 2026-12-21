@@ -42,7 +42,7 @@ export const AuthProvider = ({ children }) => {
       await applyAuthResponse(response)
       return true
     } catch (err) {
-      setError(getErrorMessage(err, 'Login failed'))
+      setError(getErrorMessage(err, 'Sign in failed'))
       return false
     }
   }, [applyAuthResponse])

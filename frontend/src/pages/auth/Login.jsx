@@ -3,6 +3,7 @@ import { useState } from 'react'
 
 import Button from '../../components/common/Button'
 import ErrorBanner from '../../components/common/ErrorBanner'
+import FloatingStickers from '../../components/common/FloatingStickers'
 import FormField from '../../components/common/FormField'
 import GoogleIdentityButton from '../../components/common/GoogleIdentityButton'
 import TurnstileWidget from '../../components/common/TurnstileWidget'
@@ -50,9 +51,10 @@ const Login = () => {
 
   return (
     <main className="auth-page">
+      <FloatingStickers variant="auth" />
       <section className="auth-card">
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '24px' }}>
-          <img src="/logo-nobg.png" alt="Yourz Gift" style={{ width: '56px', height: '56px', objectFit: 'contain' }} />
+        <div className="auth-card__brand">
+          <img src="/logo-nobg.png" alt="Yourz Gift" />
         </div>
         <h1 className="page-title">Welcome back</h1>
         <p className="page-subtitle">Sign in to manage your gift lists.</p>
@@ -68,13 +70,13 @@ const Login = () => {
         ) : null}
         <form className="form" onSubmit={submit}>
           <FormField label="Email or phone">
-            <input className="input" name="identifier" onChange={update} placeholder="wew@example.com" required value={form.identifier} />
+            <input className="input" name="identifier" onChange={update} placeholder="you@example.com" required value={form.identifier} />
           </FormField>
           <FormField label="Password">
             <input className="input" name="password" onChange={update} placeholder="Enter your password" required type="password" value={form.password} />
           </FormField>
           <TurnstileWidget action="auth" onError={setGoogleError} onToken={setTurnstileToken} resetKey={turnstileResetKey} />
-          <Button isLoading={submitting} type="submit">Login</Button>
+          <Button isLoading={submitting} type="submit">Sign in</Button>
         </form>
         {registerEnabled !== false ? (
           <p className="meta">No account yet? <Link to="/register">Create one</Link>.</p>

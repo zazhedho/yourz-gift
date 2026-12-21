@@ -13,7 +13,7 @@ const ensureGoogleScript = () => {
   return new Promise((resolve, reject) => {
     const script = existing || document.createElement('script')
     script.id = googleScriptId
-    script.src = 'https://accounts.google.com/gsi/client'
+    script.src = 'https://accounts.google.com/gsi/client?hl=en'
     script.async = true
     script.defer = true
     script.onload = () => {
@@ -87,6 +87,7 @@ const GoogleIdentityButton = ({ disabled = false, label, onCredential, onError, 
         text,
         shape: 'pill',
         size: 'large',
+        locale: 'en',
         width: 320,
         logo_alignment: 'left',
       })
@@ -111,7 +112,7 @@ const GoogleIdentityButton = ({ disabled = false, label, onCredential, onError, 
         style={{ display: 'flex', justifyContent: 'center' }}
       />
       <div className="auth-divider">
-        <span style={{ color: '#64748b', fontWeight: 500 }}>{label}</span>
+        <span style={{ color: 'var(--color-ink-soft)', fontWeight: 500 }}>{label}</span>
       </div>
     </div>
   )

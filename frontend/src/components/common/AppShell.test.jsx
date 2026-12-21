@@ -48,10 +48,10 @@ describe('common components', () => {
 
     await userEvent.click(screen.getByRole('button', { name: /lists/i }))
 
-    expect(screen.getByRole('menuitem', { name: /my lists/i })).toBeInTheDocument()
-    expect(screen.getByRole('menuitem', { name: /friends' lists/i })).toBeInTheDocument()
-    expect(screen.getByRole('menuitem', { name: /manage requests and connections/i })).toBeInTheDocument()
-    expect(screen.getByRole('menuitem', { name: /create list/i })).toBeInTheDocument()
+    expect(screen.getByRole('menuitem', { name: /your lists/i })).toBeInTheDocument()
+    expect(screen.getByRole('menuitem', { name: /shared lists/i })).toBeInTheDocument()
+    expect(screen.getByRole('menuitem', { name: /manage friend requests and connections/i })).toBeInTheDocument()
+    expect(screen.getByRole('menuitem', { name: /create a list/i })).toBeInTheDocument()
   })
 
   it('toggles mobile navigation panel', async () => {
@@ -76,7 +76,7 @@ describe('common components', () => {
     expect(menuButton).toHaveAttribute('aria-expanded', 'false')
     await userEvent.click(menuButton)
     await userEvent.click(screen.getByRole('button', { name: /lists/i }))
-    expect(screen.getByRole('menuitem', { name: /my lists/i })).toBeInTheDocument()
+    expect(screen.getByRole('menuitem', { name: /your lists/i })).toBeInTheDocument()
   })
 
   it('submits header search to gift list query', async () => {
@@ -93,7 +93,7 @@ describe('common components', () => {
     )
 
     await userEvent.click(screen.getByRole('button', { name: /search/i }))
-    await userEvent.type(screen.getByPlaceholderText('Search wish lists'), 'birthday')
+    await userEvent.type(screen.getByPlaceholderText('Search lists'), 'birthday')
     await userEvent.keyboard('{Enter}')
 
     expect(screen.getByText('/lists?search=birthday')).toBeInTheDocument()

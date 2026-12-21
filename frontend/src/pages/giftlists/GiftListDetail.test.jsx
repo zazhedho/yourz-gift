@@ -30,6 +30,7 @@ const renderDetail = () =>
 describe('GiftListDetail', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    localStorage.removeItem('yourz-gift:list:list-1:fully-reserved')
     giftService.getList.mockResolvedValue({
       data: {
         data: {
@@ -83,16 +84,62 @@ describe('GiftListDetail', () => {
     renderDetail()
 
     expect(await screen.findByText("ZZ's Wedding")).toBeInTheDocument()
-    expect(screen.getByText('AVAILABLE ITEMS')).toBeInTheDocument()
-    expect(screen.getByText('ITEMS RESERVED')).toBeInTheDocument()
+    expect(screen.getByText('1 of 1 gift reserved · 0 still available')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Shipping details' })).toBeInTheDocument()
     expect(screen.getByRole('textbox', { name: /search/i })).toBeInTheDocument()
     expect(screen.getByLabelText(/sort by/i)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /list settings/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /share/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /add item/i })).toBeInTheDocument()
-    expect(screen.getByText(/You have 1 active reservation/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /add gift/i })).toBeInTheDocument()
+    expect(screen.getByText('Fully reserved')).toBeInTheDocument()
+    expect(screen.queryByText(/active reservation/)).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: /view online/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /view reservations/i })).toBeInTheDocument()
+  })
+
+  it('peels gifts that became fully reserved since the owner last visited', async () => {
+    localStorage.setItem('yourz-gift:list:list-1:fully-reserved', JSON.stringify([]))
+    renderDetail()
+
+    const giftName = await screen.findByRole('heading', { name: 'Kompor Gas Rinnai 2 Tungku' })
+    expect(giftName.closest('.gift-detail-item')).toHaveClass('gift-detail-item--reserved')
+    expect(giftName.closest('.gift-detail-item').querySelector('.gift-detail-item__peel-layer')).toBeInTheDocument()
+  })
+
+  it('does not replay the peel when opening reservations', async () => {
+    renderDetail()
+
+    const giftName = await screen.findByRole('heading', { name: 'Kompor Gas Rinnai 2 Tungku' })
+    const giftCard = giftName.closest('.gift-detail-item')
+    expect(giftCard.querySelector('.gift-detail-item__peel-layer')).not.toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: /view reservations/i }))
+    expect(giftCard.querySelector('.gift-detail-item__peel-layer')).not.toBeInTheDocument()
+  })
+
+  it('keeps a long gift readable without an image or price', async () => {
+    giftService.listItems.mockResolvedValueOnce({
+      data: {
+        data: [{
+          id: 'item-long',
+          name: 'A thoughtfully chosen handmade wooden rocking chair for the nursery',
+          description: 'A long description with the colour, finish, dimensions, delivery notes, and other details a guest may need before choosing this gift. The preview should stay short while keeping the full information available in the card.',
+          quantity: 2,
+          quantity_remaining: 2,
+          is_active: true,
+          priority: 0,
+        }],
+      },
+    })
+    giftService.listReservations.mockResolvedValueOnce({ data: { data: [] } })
+    renderDetail()
+
+    const giftName = await screen.findByRole('heading', { name: 'A thoughtfully chosen handmade wooden rocking chair for the nursery' })
+    const giftCard = giftName.closest('.gift-detail-item')
+    expect(giftCard).toHaveTextContent('No reservations yet · 2 left')
+    expect(giftCard).toHaveTextContent('A long description with the colour, finish, dimensions')
+    expect(giftCard).toHaveTextContent('manual item')
+    expect(giftCard).not.toHaveTextContent('IDR')
   })
 
   it('sorts items by newest without refetching', async () => {

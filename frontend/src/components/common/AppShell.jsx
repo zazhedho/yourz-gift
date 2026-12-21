@@ -122,12 +122,12 @@ const AppShell = () => {
 
   const navSections = {
     lists: [
-      { icon: ClipboardList, title: 'My Lists', description: 'View and manage your wish lists', to: '/lists', tone: 'green' },
-      { icon: UsersRound, title: "Friends' Lists", description: 'Browse lists from your friends', to: '/lists?friends=1', tone: 'blue' },
-      { icon: UserRound, title: 'Friends', description: 'Manage requests and connections', to: '/friends', tone: 'blue' },
-      { icon: Lightbulb, title: 'Gift Ideas', description: 'Ideas saved for later', disabled: true, tone: 'amber' },
+      { icon: ClipboardList, title: 'Your lists', description: 'See your lists in one place', to: '/lists', tone: 'green' },
+      { icon: UsersRound, title: 'Shared lists', description: 'See lists your friends have shared', to: '/lists?friends=1', tone: 'blue' },
+      { icon: UserRound, title: 'Friends', description: 'Manage friend requests and connections', to: '/friends', tone: 'blue' },
+      { icon: Lightbulb, title: 'Gift ideas', description: 'Save ideas for later', disabled: true, tone: 'amber' },
       { divider: true },
-      { icon: Plus, title: 'Create List', description: 'Start a new wish list', to: '/lists/new', tone: 'solid-green' },
+      { icon: Plus, title: 'Create a list', description: 'Start a list for a special moment', to: '/lists/new', tone: 'pink' },
     ],
     gifts: [
       { icon: ShoppingBag, title: 'Shopping list', description: "Gifts you've reserved to buy", disabled: true, tone: 'green' },
@@ -217,7 +217,7 @@ const AppShell = () => {
                 <input
                   autoFocus
                   onChange={(event) => setSearchQuery(event.target.value)}
-                  placeholder="Search wish lists"
+                  placeholder="Search lists"
                   value={searchQuery}
                 />
                 <button type="submit">Search</button>
@@ -275,57 +275,10 @@ const AppShell = () => {
           </div>
         </div>
       </header>
-      <main className="app-shell__main" style={{ paddingTop: '92px', flex: 1 }}>
+      <main className="app-shell__main">
         <Outlet />
       </main>
       <Footer />
-
-      <style dangerouslySetInnerHTML={{__html: `
-        .app-shell__header {
-          position: fixed !important;
-          top: 0;
-          left: 0;
-          right: 0;
-          z-index: 100 !important;
-          transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
-          background: transparent !important;
-          border-bottom: 1px solid transparent !important;
-          border-radius: 0px !important;
-          margin: 0 auto !important;
-          width: 100% !important;
-          max-width: 100% !important;
-          will-change: transform, background, border-radius, width, max-width, box-shadow, margin;
-        }
-        
-        .app-shell__header.header-capsule {
-          background: rgba(255, 255, 255, 0.8) !important;
-          backdrop-filter: blur(20px) !important;
-          -webkit-backdrop-filter: blur(20px) !important;
-          margin: 16px auto !important;
-          max-width: 1200px !important;
-          width: calc(100% - 32px) !important;
-          border-radius: 99px !important;
-          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0,0,0,0.05) !important;
-          border-bottom: 1px solid rgba(255, 255, 255, 1) !important;
-          border: 1px solid rgba(255, 255, 255, 0.6) !important;
-          min-height: 70px !important;
-          padding: 0 32px !important;
-        }
-
-        @media (max-width: 768px) {
-          .app-shell__header {
-            min-height: 72px !important;
-            padding: 12px 16px !important;
-          }
-
-          .app-shell__header.header-capsule {
-            margin: 12px auto !important;
-            width: calc(100% - 24px) !important;
-            padding: 12px 16px !important;
-            border-radius: 24px !important;
-          }
-        }
-      `}} />
     </div>
   )
 }

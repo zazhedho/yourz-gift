@@ -54,7 +54,7 @@ const Sessions = () => {
       const response = await authService.listSessions()
       setSessions(getResponseData(response)?.sessions || [])
     } catch (err) {
-      setError(getErrorMessage(err, 'Session management is unavailable'))
+      setError(getErrorMessage(err, 'We couldn’t load your sessions. Try again.'))
     } finally {
       setLoading(false)
     }
@@ -74,7 +74,7 @@ const Sessions = () => {
       setNotice('Session revoked')
       await load()
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to revoke session'))
+      setError(getErrorMessage(err, 'We couldn’t sign out that session. Try again.'))
     } finally {
       setBusy('')
     }
@@ -85,10 +85,10 @@ const Sessions = () => {
     setError('')
     try {
       await authService.revokeOtherSessions()
-      setNotice('Other sessions revoked')
+      setNotice('Other sessions signed out')
       await load()
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to revoke other sessions'))
+      setError(getErrorMessage(err, 'We couldn’t sign out your other sessions. Try again.'))
     } finally {
       setBusy('')
     }
@@ -115,7 +115,7 @@ const Sessions = () => {
         {loading ? <Loading label="Loading sessions" /> : null}
 
         {!loading && visibleSessions.length === 0 ? (
-          <p className="muted">No active sessions found. Redis session management may be disabled locally.</p>
+          <p className="muted">You don’t have any active sessions.</p>
         ) : null}
 
         <div className="session-list">

@@ -37,6 +37,6 @@ describe('GiftList', () => {
     await waitFor(() => expect(giftService.listLists).toHaveBeenCalled())
 
     expect(screen.getByRole('group', { name: /actions for a very long birthday gift list title/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /view wish list/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /view list/i })).toBeInTheDocument()
   })
 })

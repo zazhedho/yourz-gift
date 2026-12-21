@@ -1,177 +1,142 @@
 import { Link, Navigate } from 'react-router-dom'
-import { Gift, Heart, Share2, Sparkles, Star } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import HeroBubbles from '../../components/common/HeroBubbles'
+import { ArrowUpRight, Sparkles } from 'lucide-react'
+
 import Footer from '../../components/common/Footer'
+import FloatingStickers from '../../components/common/FloatingStickers'
 import useAuth from '../../hooks/useAuth'
 
 const Landing = () => {
   const { user } = useAuth()
-  const [scrolled, setScrolled] = useState(false)
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  // If user is already logged in, redirect to their lists
-  if (user) {
-    return <Navigate replace to="/lists" />
-  }
+  if (user) return <Navigate replace to="/lists" />
 
   return (
-    <div className="landing-page" style={{ minHeight: '100vh', background: '#faf5ff', overflow: 'hidden' }}>
-      {/* Header / Navbar */}
-      <header className={`landing-header ${scrolled ? 'scrolled' : ''}`}>
+    <div className="landing-page">
+      <header className="landing-header">
         <div className="landing-header-inner">
-          <Link className="brand-logo" to="/">
-            <span className="brand-logo__mark"><img alt="Yourz Gift" src="/logo-nobg.png" /></span>
-            <span className="brand-logo__text" style={{ color: '#4c1d95' }}>Yourz <span>Gift</span></span>
+          <Link className="brand-logo" to="/" aria-label="Yourz Gift home">
+            <span className="brand-logo__mark"><img alt="" src="/logo-nobg.png" /></span>
+            <span className="brand-logo__text">Yourz <span>Gift</span></span>
           </Link>
-          <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
-            <Link to="/login" style={{ color: '#7c3aed', fontWeight: 600, textDecoration: 'none', padding: '8px 16px' }} className="nav-login">Sign In</Link>
-            <Link to="/register" style={{ background: 'linear-gradient(135deg, #a78bfa, #f9a8d4)', color: 'white', fontWeight: 700, textDecoration: 'none', padding: '10px 24px', borderRadius: '999px', boxShadow: '0 4px 12px rgba(167, 139, 250, 0.3)' }} className="nav-register">Get Started</Link>
-          </div>
+          <nav aria-label="Account" className="landing-nav">
+            <Link className="nav-login" to="/login">Sign in</Link>
+            <Link className="nav-register sticker-button sticker-button--pink" to="/register">Get started <ArrowUpRight size={17} /></Link>
+          </nav>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section style={{ position: 'relative', paddingTop: '160px', paddingBottom: '120px', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, #f3e8ff 0%, #fce7f3 100%)', zIndex: 0 }} />
-        <HeroBubbles />
-        
-        <div style={{ position: 'relative', zIndex: 10, maxWidth: '800px', padding: '0 24px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(255, 255, 255, 0.6)', padding: '8px 16px', borderRadius: '999px', color: '#9333ea', fontWeight: 600, fontSize: '14px', marginBottom: '24px', backdropFilter: 'blur(8px)', border: '1px solid rgba(255, 255, 255, 0.8)' }}>
-            <Sparkles size={16} /> The perfect way to share your wishes
-          </div>
-          <h1 style={{ fontSize: 'clamp(40px, 6vw, 64px)', fontWeight: 850, color: '#4c1d95', lineHeight: 1.1, marginBottom: '24px', letterSpacing: '-1px' }}>
-            Never receive a <br /> <span style={{ background: 'linear-gradient(135deg, #a78bfa, #f9a8d4)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>bad gift</span> again.
-          </h1>
-          <p style={{ fontSize: 'clamp(18px, 2.5vw, 22px)', color: '#6b21a8', lineHeight: 1.6, marginBottom: '40px', opacity: 0.9, maxWidth: '600px', margin: '0 auto 40px' }}>
-            Create beautiful wish lists, share them with friends and family, and get exactly what you want for your next celebration.
-          </p>
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/register" style={{ background: 'linear-gradient(135deg, #a78bfa, #f9a8d4)', color: 'white', fontWeight: 700, textDecoration: 'none', padding: '16px 32px', borderRadius: '999px', fontSize: '18px', boxShadow: '0 8px 24px rgba(167, 139, 250, 0.4)', transition: 'transform 0.2s', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              Create Your List <Star size={20} />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <main>
+        <section className="landing-hero">
+          <FloatingStickers variant="landing" />
+          <div className="landing-hero__inner">
+            <div className="landing-hero__copy">
+              <h1>Make a wish list that feels like you.</h1>
+              <p>Add the gifts you love, share one link, and let friends and family choose what’s still available.</p>
+              <Link className="sticker-button sticker-button--pink landing-hero__cta" to="/register">
+                Create your list <ArrowUpRight size={20} />
+              </Link>
+              <p className="landing-hero__note">Guests can reserve a gift without signing up.</p>
+            </div>
 
-      {/* Features Section */}
-      <section style={{ padding: '100px 24px', background: '#ffffff', position: 'relative', zIndex: 1 }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
-            <h2 style={{ fontSize: '36px', fontWeight: 800, color: '#4c1d95', marginBottom: '16px' }}>Why use Yourz Gift?</h2>
-            <p style={{ fontSize: '18px', color: '#6b21a8', opacity: 0.8 }}>Everything you need to make gifting a breeze.</p>
+            <div aria-label="Sample gift stickers" className="landing-sheet">
+              <article className="landing-sticker landing-sticker--moon">
+                <span className="landing-sticker__art">
+                  <svg aria-hidden="true" viewBox="0 0 100 100">
+                    <defs><linearGradient id="moon-gloss" x1="0" x2="1" y1="1" y2="0"><stop offset="25%" stopColor="var(--color-white)" stopOpacity="0" /><stop offset="45%" stopColor="var(--color-white)" stopOpacity=".55" /><stop offset="57%" stopColor="var(--color-white)" stopOpacity=".04" /><stop offset="76%" stopColor="var(--color-white)" stopOpacity="0" /></linearGradient></defs>
+                    <path d="M72 10C43 10 21 32 21 60c0 26 21 46 47 44 8 0 15-2 22-6-25-1-44-21-44-46 0-19 11-35 27-42Z" fill="var(--color-lilac)" stroke="var(--color-white)" strokeLinejoin="round" strokeWidth="10" />
+                    <path d="M72 10C43 10 21 32 21 60c0 26 21 46 47 44 8 0 15-2 22-6-25-1-44-21-44-46 0-19 11-35 27-42Z" fill="url(#moon-gloss)" />
+                  </svg>
+                </span>
+                <div className="landing-sticker__name">Moon night light</div>
+                <div className="sticker-labels"><span>IDR 125.000</span><span>Qty 1</span><span>Priority 1</span></div>
+              </article>
+              <div className="landing-sticker-wrap landing-sticker-wrap--book">
+                <article className="landing-sticker landing-sticker--book">
+                  <span className="landing-sticker__art">
+                    <svg aria-hidden="true" viewBox="0 0 100 100">
+                      <defs><linearGradient id="book-gloss" x1="0" x2="1" y1="1" y2="0"><stop offset="25%" stopColor="var(--color-white)" stopOpacity="0" /><stop offset="45%" stopColor="var(--color-white)" stopOpacity=".55" /><stop offset="57%" stopColor="var(--color-white)" stopOpacity=".04" /><stop offset="76%" stopColor="var(--color-white)" stopOpacity="0" /></linearGradient></defs>
+                      <path d="M9 19c17-7 30-4 41 5 11-9 24-12 41-5v63c-17-7-30-4-41 6-11-10-24-13-41-6Z" fill="var(--color-blush)" stroke="var(--color-white)" strokeLinejoin="round" strokeWidth="10" />
+                      <path d="M9 19c17-7 30-4 41 5 11-9 24-12 41-5v63c-17-7-30-4-41 6-11-10-24-13-41-6Z" fill="url(#book-gloss)" />
+                      <path d="M50 24v59M19 33c10-3 18-2 24 2m-24 9c10-3 18-2 24 2m38-13c-10-3-18-2-24 2m24 9c-10-3-18-2-24 2" fill="none" stroke="var(--color-violet)" strokeLinecap="round" strokeWidth="4" />
+                    </svg>
+                  </span>
+                  <div className="landing-sticker__name">Bedtime story set</div>
+                  <div className="sticker-labels"><span>IDR 245.000</span><span>Qty 1</span><span>Priority 2</span></div>
+                </article>
+                <span aria-hidden="true" className="landing-sticker__flap" />
+              </div>
+              <article className="landing-sticker landing-sticker--keepsake">
+                <span className="landing-sticker__art">
+                  <svg aria-hidden="true" viewBox="0 0 100 100">
+                    <defs><linearGradient id="heart-gloss" x1="0" x2="1" y1="1" y2="0"><stop offset="25%" stopColor="var(--color-white)" stopOpacity="0" /><stop offset="45%" stopColor="var(--color-white)" stopOpacity=".55" /><stop offset="57%" stopColor="var(--color-white)" stopOpacity=".04" /><stop offset="76%" stopColor="var(--color-white)" stopOpacity="0" /></linearGradient></defs>
+                    <path d="M50 88 15 55C-4 36 10 12 30 15c10 1 16 8 20 16 4-8 10-15 20-16 20-3 34 21 15 40Z" fill="var(--color-butter)" stroke="var(--color-white)" strokeLinejoin="round" strokeWidth="10" />
+                    <path d="M50 88 15 55C-4 36 10 12 30 15c10 1 16 8 20 16 4-8 10-15 20-16 20-3 34 21 15 40Z" fill="url(#heart-gloss)" />
+                  </svg>
+                </span>
+                <div className="landing-sticker__name">Tiny keepsake box</div>
+                <div className="sticker-labels"><span>IDR 180.000</span><span>Qty 1</span><span>Priority 3</span></div>
+              </article>
+              <article className="landing-sticker landing-sticker--ghost">
+                <span className="landing-sticker__art">
+                  <svg aria-hidden="true" viewBox="0 0 100 100">
+                    <path d="M20 43h60v39H20zM13 29h74v18H13zM50 29v53M50 29c-17 2-24-5-20-13 5-8 19-2 20 13Zm0 0c17 2 24-5 20-13-5-8-19-2-20 13Z" fill="none" stroke="var(--color-white)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="7" />
+                  </svg>
+                </span>
+                <div className="landing-sticker__name">Soft knit blanket</div>
+                <div className="landing-sticker__reserved"><Sparkles size={13} /> Reserved by a friend</div>
+              </article>
+              <span className="landing-sheet__caption">A sample list, made for imagining.</span>
+            </div>
           </div>
-          
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '32px' }}>
-            {/* Feature 1 */}
-            <div style={{ background: '#faf5ff', padding: '40px', borderRadius: '32px', border: '1px solid #f3e8ff', textAlign: 'center', transition: 'transform 0.3s' }}>
-              <div style={{ background: 'linear-gradient(135deg, #c084fc, #a855f7)', color: 'white', width: '64px', height: '64px', borderRadius: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', boxShadow: '0 8px 20px rgba(168, 85, 247, 0.3)' }}>
-                <Gift size={32} />
-              </div>
-              <h3 style={{ fontSize: '22px', fontWeight: 800, color: '#581c87', marginBottom: '12px' }}>Easy Curation</h3>
-              <p style={{ color: '#7e22ce', lineHeight: 1.6 }}>Add items from any store. Keep all your wishes organized in one beautiful place.</p>
-            </div>
-            
-            {/* Feature 2 */}
-            <div style={{ background: '#fdf2f8', padding: '40px', borderRadius: '32px', border: '1px solid #fce7f3', textAlign: 'center', transition: 'transform 0.3s' }}>
-              <div style={{ background: 'linear-gradient(135deg, #f472b6, #ec4899)', color: 'white', width: '64px', height: '64px', borderRadius: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', boxShadow: '0 8px 20px rgba(236, 72, 153, 0.3)' }}>
-                <Share2 size={32} />
-              </div>
-              <h3 style={{ fontSize: '22px', fontWeight: 800, color: '#831843', marginBottom: '12px' }}>Share Privately</h3>
-              <p style={{ color: '#be185d', lineHeight: 1.6 }}>Share your lists only with invited friends or make them public for everyone to see.</p>
-            </div>
-            
-            {/* Feature 3 */}
-            <div style={{ background: '#f5f3ff', padding: '40px', borderRadius: '32px', border: '1px solid #ede9fe', textAlign: 'center', transition: 'transform 0.3s' }}>
-              <div style={{ background: 'linear-gradient(135deg, #818cf8, #6366f1)', color: 'white', width: '64px', height: '64px', borderRadius: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', boxShadow: '0 8px 20px rgba(99, 102, 241, 0.3)' }}>
-                <Heart size={32} />
-              </div>
-              <h3 style={{ fontSize: '22px', fontWeight: 800, color: '#312e81', marginBottom: '12px' }}>Avoid Duplicates</h3>
-              <p style={{ color: '#4338ca', lineHeight: 1.6 }}>Friends can mark items as reserved so you don't receive the same gift twice.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+          <div className="landing-hero__edge" aria-hidden="true" />
+        </section>
 
+        <section className="landing-story">
+          <div className="landing-story__intro">
+            <h2>Nobody buys the same gift twice.</h2>
+            <p>Friends can see what’s still available and what someone has already chosen.</p>
+          </div>
+          <div aria-label="How Yourz Gift works" className="landing-story__strip">
+            <article className="landing-story__sticker landing-story__sticker--waiting">
+              <svg aria-hidden="true" className="landing-story__art" viewBox="0 0 100 100">
+                <path d="M72 10C43 10 21 32 21 60c0 26 21 46 47 44 8 0 15-2 22-6-25-1-44-21-44-46 0-19 11-35 27-42Z" fill="var(--color-lilac)" stroke="var(--color-white)" strokeLinejoin="round" strokeWidth="8" />
+              </svg>
+              <strong>Moon night light</strong>
+              <span className="landing-story__status">Still waiting</span>
+              <p>For softer bedtimes.</p>
+            </article>
+            <div className="landing-story__peel-wrap">
+              <article className="landing-story__sticker landing-story__sticker--peel">
+                <svg aria-hidden="true" className="landing-story__art" viewBox="0 0 100 100">
+                  <path d="M9 19c17-7 30-4 41 5 11-9 24-12 41-5v63c-17-7-30-4-41 6-11-10-24-13-41-6Z" fill="var(--color-blush)" stroke="var(--color-white)" strokeLinejoin="round" strokeWidth="8" />
+                  <path d="M50 24v59M19 33c10-3 18-2 24 2m-24 9c10-3 18-2 24 2m38-13c-10-3-18-2-24 2m24 9c-10-3-18-2-24 2" fill="none" stroke="var(--color-violet)" strokeLinecap="round" strokeWidth="4" />
+                </svg>
+                <strong>Bedtime story set</strong>
+                <span className="landing-story__status">See what’s taken</span>
+                <p>One more story before lights out.</p>
+              </article>
+              <span aria-hidden="true" className="landing-story__flap" />
+            </div>
+            <article className="landing-story__sticker landing-story__sticker--ghost">
+              <svg aria-hidden="true" className="landing-story__art" viewBox="0 0 100 100">
+                <path d="M20 43h60v39H20zM13 29h74v18H13zM50 29v53M50 29c-17 2-24-5-20-13 5-8 19-2 20 13Zm0 0c17 2 24-5 20-13-5-8-19-2-20 13Z" fill="none" stroke="var(--color-white)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="7" />
+              </svg>
+              <strong>Soft cotton blanket</strong>
+              <span className="landing-story__status">Reserved by Dina</span>
+              <p>For chilly morning cuddles.</p>
+            </article>
+          </div>
+        </section>
+
+        <section className="landing-last-call">
+          <div>
+            <h2>Ready to make your list?</h2>
+            <p>Add the gifts you love, then share the list with friends and family.</p>
+          </div>
+          <Link className="sticker-button sticker-button--pink" to="/register">Create your list <ArrowUpRight size={18} /></Link>
+        </section>
+      </main>
       <Footer />
-
-      <style dangerouslySetInnerHTML={{__html: `
-        .landing-header {
-          position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          z-index: 50;
-          transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-          background: transparent;
-          backdrop-filter: none;
-          border-radius: 0px;
-          margin: 0 auto;
-          max-width: 100%;
-          width: 100%;
-          box-shadow: none;
-          border: 1px solid transparent;
-          border-bottom: 1px solid transparent;
-          min-height: auto;
-          display: flex;
-          align-items: center;
-        }
-
-        .landing-header-inner {
-          padding: 20px 32px;
-          width: 100%;
-          transition: padding 0.5s;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          max-width: 1200px;
-          margin: 0 auto;
-        }
-
-        .landing-header.scrolled {
-          background: rgba(255, 255, 255, 0.95);
-          backdrop-filter: blur(20px);
-          border-radius: 99px;
-          margin: 16px auto;
-          max-width: 1200px;
-          width: calc(100% - 32px);
-          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
-          border: 1px solid rgba(233, 213, 255, 0.8);
-          min-height: 70px;
-        }
-
-        .landing-header.scrolled .landing-header-inner {
-          padding: 0 32px;
-        }
-
-        @media (max-width: 768px) {
-          .landing-header-inner {
-            padding: 16px 20px;
-          }
-          
-          .landing-header.scrolled {
-            margin: 12px auto;
-            width: calc(100% - 24px);
-            min-height: 72px;
-            border-radius: 24px;
-          }
-
-          .landing-header.scrolled .landing-header-inner {
-            padding: 12px 16px;
-          }
-
-          .nav-login {
-            display: none !important; /* Hide sign in text on mobile to save space */
-          }
-        }
-      `}} />
     </div>
   )
 }

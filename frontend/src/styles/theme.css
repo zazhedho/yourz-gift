@@ -1,44 +1,46 @@
 :root {
-  interpolate-size: allow-keywords;
-  --color-ink: #0f172a;
-  --color-on-dark: #ffffff;
-  --color-canvas-night: #020617;
-  --color-canvas-night-elevated: #0f172a;
-  --color-canvas-light: #ffffff;
-  --color-canvas-cream: #f8fafc;
-  --color-surface-dark: #1e293b;
-  --color-shade-30: #cbd5e1;
-  --color-shade-40: #94a3b8;
-  --color-shade-50: #64748b;
-  --color-shade-60: #475569;
-  --color-shade-70: #334155;
-  --color-hairline-light: #e2e8f0;
-  --color-hairline-dark: #334155;
-  
-  /* Soft Accents */
-  --color-primary: #a78bfa; /* Soft Violet */
-  --color-primary-hover: #8b5cf6;
-  --color-secondary: #f9a8d4; /* Soft Pink */
-  --color-accent: #f472b6; /* Pink */
-  --color-success: #e879f9; /* Soft Fuchsia */
-  --color-danger: #fb7185;
-  
-  /* Gradients */
-  --gradient-main: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-  --gradient-surface: linear-gradient(180deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.4) 100%);
-  --gradient-bg: linear-gradient(135deg, #f0fdfa 0%, #e0e7ff 100%);
-  
-  --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-pill: 9999px;
-  
-  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
-  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
-  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.4);
-  
-  --font-display: "Outfit", "Inter Variable", Inter, Helvetica, Arial, sans-serif;
-  --font-body: "Inter Variable", Inter, Helvetica, Arial, sans-serif;
+  font-family: 'Figtree', sans-serif;
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Figtree', sans-serif;
+  --color-ink: #1c0b45;
+  --color-ink-soft: #51436f;
+  --color-violet: #4a1fb8;
+  --color-violet-dark: #321184;
+  --color-violet-light: #eee8ff;
+  --color-lilac: #e3d7ff;
+  --color-blush: #ffe3f0;
+  --color-butter: #fff0d4;
+  --color-butter-ink: #715000;
+  --color-white: #fff;
+  --color-pink: #ff4fa3;
+  --color-pink-dark: #a90f5b;
+  --color-paper: #fffdfc;
+  --color-canvas: #faf7ff;
+  --color-line: #ded5ef;
+  --color-control-border: #cbbfe1;
+  --color-violet-edge: #6040be;
+  --color-violet-track: #eee8f8;
+  --color-violet-copy: #f0eaff;
+  --color-violet-surface: #f1ecf9;
+  --color-violet-soft-line: #b9acd3;
+  --color-pink-light: #ffd3e8;
+  --color-black: #000;
+  --color-white-rgb: 255 255 255;
+  --color-ink-rgb: 28 11 69;
+  --color-shadow-violet-rgb: 24 8 60;
+  --color-shadow-page-rgb: 32 10 84;
+  --color-shadow-action-rgb: 35 8 79;
+  --color-muted: #625677;
+  --color-danger: #a12645;
+  --color-success: #176a4c;
+  --shadow-card: 0 12px 28px color-mix(in srgb, var(--color-violet-dark) 12%, transparent), 0 3px 8px color-mix(in srgb, var(--color-violet-dark) 8%, transparent);
+  --shadow-sticker: 0 8px 18px color-mix(in srgb, var(--color-violet-dark) 12%, transparent), 0 14px 28px color-mix(in srgb, var(--color-ink) 20%, transparent);
+  --radius-card: 22px;
+  --radius-control: 14px;
+  --page-width: 1160px;
 }

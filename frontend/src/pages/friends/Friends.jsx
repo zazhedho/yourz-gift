@@ -35,7 +35,7 @@ const Friends = () => {
       setFriends(getListData(friendsResponse))
       setRequests(getListData(requestsResponse))
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to load friends'))
+      setError(getErrorMessage(err, 'We couldn’t load your friends. Try again.'))
     } finally {
       setLoading(false)
     }
@@ -58,7 +58,7 @@ const Friends = () => {
       setNotice('Friend request sent')
       await load()
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to send friend request'))
+      setError(getErrorMessage(err, 'We couldn’t send the invite. Try again.'))
     } finally {
       setBusy('')
     }
@@ -72,7 +72,7 @@ const Friends = () => {
       setNotice('Friend request accepted')
       await load()
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to accept request'))
+      setError(getErrorMessage(err, 'We couldn’t accept the request. Try again.'))
     } finally {
       setBusy('')
     }
@@ -86,7 +86,7 @@ const Friends = () => {
       setNotice('Friend request rejected')
       await load()
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to reject request'))
+      setError(getErrorMessage(err, 'We couldn’t decline the request. Try again.'))
     } finally {
       setBusy('')
     }
@@ -100,7 +100,7 @@ const Friends = () => {
       setNotice('Friend removed')
       await load()
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to remove friend'))
+      setError(getErrorMessage(err, 'We couldn’t remove this friend. Try again.'))
     } finally {
       setBusy('')
     }
@@ -114,50 +114,49 @@ const Friends = () => {
       </header>
 
       <div className="friends-layout">
-        <section className="friends-panel friends-panel--request" style={{ background: 'linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%)', borderColor: '#e9d5ff' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '4px' }}>
-            <div style={{ background: 'linear-gradient(135deg, #a78bfa, #f9a8d4)', color: 'white', padding: '12px', borderRadius: '16px', boxShadow: '0 8px 16px rgba(167, 139, 250, 0.25)' }}>
+        <section className="friends-panel friends-panel--request">
+          <div className="friends-invite-heading">
+            <div className="friends-invite-icon">
               <MailPlus size={24} strokeWidth={2.5} />
             </div>
             <div>
-              <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#8b5cf6', margin: '0 0 2px', letterSpacing: '-0.5px' }}>Invite a Friend</h2>
-              <p style={{ margin: 0, fontSize: '14px', color: '#a78bfa', lineHeight: 1.4, fontWeight: 500 }}>Share your wish lists securely</p>
+              <h2>Invite a friend</h2>
+              <p>Share your gift lists privately.</p>
             </div>
           </div>
-          <form className="friends-add-form" onSubmit={submitRequest} style={{ gridTemplateColumns: '1fr', gap: '12px' }}>
-            <div className="friends-input" style={{ background: 'white', border: '1px solid #e9d5ff', boxShadow: '0 4px 12px rgba(147, 51, 234, 0.08)', height: '48px', padding: '0 16px' }}>
+          <form className="friends-add-form" onSubmit={submitRequest}>
+            <div className="friends-input">
               <input
                 aria-label="Friend email"
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder="Enter their email address..."
+                placeholder="Their email address"
                 type="email"
                 value={email}
-                style={{ color: '#8b5cf6', fontSize: '15px', fontWeight: 500 }}
               />
             </div>
-            <Button disabled={busy === 'request'} isLoading={busy === 'request'} type="submit" style={{ background: 'linear-gradient(135deg, #a78bfa, #f9a8d4)', color: 'white', border: 'none', borderRadius: '999px', height: '44px', fontWeight: 700, fontSize: '15px', boxShadow: '0 4px 12px rgba(167, 139, 250, 0.2)' }}>
-              Send Invitation
+            <Button className="button--primary" disabled={busy === 'request'} isLoading={busy === 'request'} type="submit">
+              Send invite
             </Button>
           </form>
-          {notice ? <div className="alert alert--success" style={{ margin: 0 }}>{notice}</div> : null}
-          {error ? <div className="alert alert--error" style={{ margin: 0 }}>{error}</div> : null}
+          {notice ? <div className="alert alert--success">{notice}</div> : null}
+          {error ? <div className="alert alert--error">{error}</div> : null}
         </section>
 
         <section className="friends-panel">
           <div className="friends-panel__bar">
             <div>
               <h2>Pending requests</h2>
-              <p>{requests.length} waiting</p>
+          <p>{requests.length} waiting for a reply</p>
             </div>
           </div>
           {loading ? <Loading label="Loading friends" /> : null}
           {!loading && requests.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '32px 20px', background: 'rgba(248, 250, 252, 0.5)', borderRadius: '16px', border: '1px dashed #cbd5e1' }}>
-              <div style={{ background: 'linear-gradient(135deg, #faf5ff, #f3e8ff)', color: '#8b5cf6', width: '56px', height: '56px', borderRadius: '50%', margin: '0 auto 16px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(168, 85, 247, 0.08)' }}>
+            <div className="friends-empty">
+              <div className="friends-empty__icon">
                 <Check size={28} strokeWidth={2.5} />
               </div>
-              <h3 style={{ color: '#334155', fontSize: '16px', margin: '0 0 4px', fontWeight: 700 }}>All caught up!</h3>
-              <p style={{ color: '#64748b', fontSize: '14px', margin: 0 }}>No pending friend requests.</p>
+              <h3>You're all caught up</h3>
+              <p>No pending friend requests.</p>
             </div>
           ) : null}
           <div className="friends-list">
@@ -193,12 +192,12 @@ const Friends = () => {
             </div>
           </div>
           {!loading && visibleFriends.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '60px 20px', background: 'rgba(248, 250, 252, 0.5)', borderRadius: '16px', border: '1px dashed #cbd5e1' }}>
-              <div style={{ background: 'linear-gradient(135deg, #faf5ff, #f3e8ff)', color: '#8b5cf6', width: '72px', height: '72px', borderRadius: '50%', margin: '0 auto 20px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 24px rgba(168, 85, 247, 0.15)' }}>
+            <div className="friends-empty">
+              <div className="friends-empty__icon friends-empty__icon--large">
                 <UserRound size={36} strokeWidth={2.5} />
               </div>
-              <h3 style={{ color: '#1e293b', fontSize: '18px', margin: '0 0 8px', fontWeight: 800 }}>No friends yet</h3>
-              <p style={{ color: '#64748b', fontSize: '15px', margin: 0, lineHeight: 1.5 }}>Add friends using their email address<br />to start sharing gift lists.</p>
+              <h3>No friends yet</h3>
+              <p>Add a friend by email to start sharing gift lists.</p>
             </div>
           ) : null}
           <div className="friends-list">

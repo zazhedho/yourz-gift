@@ -57,7 +57,7 @@ describe('Register', () => {
     await userEvent.type(screen.getByLabelText('Password'), 'Password123!')
     await userEvent.type(screen.getByLabelText('Confirm password'), 'Password123!')
     await userEvent.click(screen.getByRole('button', { name: 'Mock Turnstile' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Send OTP' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Send code' }))
 
     await waitFor(() => expect(authService.sendRegisterOTP).toHaveBeenCalledWith({
       email: 'jane@example.com',
@@ -66,7 +66,7 @@ describe('Register', () => {
     }))
     expect(screen.getByRole('heading', { name: 'Check your email' })).toBeInTheDocument()
     expect(screen.getByLabelText('OTP code')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Resend 45s' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Resend in 45s' })).toBeDisabled()
   })
 
   it('requires a strong matching password before requesting OTP', async () => {
@@ -77,9 +77,9 @@ describe('Register', () => {
     await userEvent.type(screen.getByLabelText('Phone'), '628123456789')
     await userEvent.type(screen.getByLabelText('Password'), 'password123')
     await userEvent.type(screen.getByLabelText('Confirm password'), 'password123')
-    await userEvent.click(screen.getByRole('button', { name: 'Send OTP' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Send code' }))
 
-    expect(await screen.findByText('Password does not meet all requirements')).toBeInTheDocument()
+    expect(await screen.findByText('Choose a stronger password before continuing.')).toBeInTheDocument()
     expect(authService.sendRegisterOTP).not.toHaveBeenCalled()
   })
 

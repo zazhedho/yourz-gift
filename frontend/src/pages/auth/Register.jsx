@@ -1,9 +1,10 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useEffect, useId, useState } from 'react'
-import { Eye, EyeOff } from 'lucide-react'
+import { Check, Circle, Eye, EyeOff } from 'lucide-react'
 
 import Button from '../../components/common/Button'
 import ErrorBanner from '../../components/common/ErrorBanner'
+import FloatingStickers from '../../components/common/FloatingStickers'
 import FormField from '../../components/common/FormField'
 import GoogleIdentityButton from '../../components/common/GoogleIdentityButton'
 import Loading from '../../components/common/Loading'
@@ -100,7 +101,7 @@ const Register = () => {
     try {
       await requestRegisterOTP()
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to resend OTP'))
+      setError(getErrorMessage(err, 'We couldn’t send the code. Try again.'))
     }
   }
 
@@ -121,7 +122,7 @@ const Register = () => {
     try {
       if (otpEnabled && !otpStep) {
         if (!isPasswordValid(passwordValidation)) {
-          setError('Password does not meet all requirements')
+          setError('Choose a stronger password before continuing.')
           return
         }
         if (form.password !== form.confirm_password) {
@@ -133,12 +134,12 @@ const Register = () => {
       }
 
       if (otpEnabled && !form.otp_code.trim()) {
-        setError('OTP code is required')
+        setError('Enter the code from your email.')
         return
       }
 
       if (!isPasswordValid(passwordValidation)) {
-        setError('Password does not meet all requirements')
+        setError('Choose a stronger password before continuing.')
         return
       }
       if (form.password !== form.confirm_password) {
@@ -162,11 +163,11 @@ const Register = () => {
           await requestRegisterOTP()
           return
         } catch (otpErr) {
-          setError(getErrorMessage(otpErr, 'Failed to send OTP'))
+          setError(getErrorMessage(otpErr, 'We couldn’t send the code. Try again.'))
           return
         }
       }
-      setError(getErrorMessage(err, otpEnabled && !otpStep ? 'Failed to send OTP' : 'Registration failed'))
+      setError(getErrorMessage(err, otpEnabled && !otpStep ? 'We couldn’t send the code. Try again.' : 'We couldn’t create your account. Try again.'))
     } finally {
       setSubmitting(false)
       resetTurnstile()
@@ -186,6 +187,7 @@ const Register = () => {
   if (loading) {
     return (
       <main className="auth-page">
+        <FloatingStickers variant="auth" />
         <section className="auth-card">
           <Loading label="Checking registration status" />
         </section>
@@ -196,14 +198,15 @@ const Register = () => {
   if (!enabled) {
     return (
       <main className="auth-page">
+        <FloatingStickers variant="auth" />
         <section className="auth-card">
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '24px' }}>
-          <img src="/logo-nobg.png" alt="Yourz Gift" style={{ width: '56px', height: '56px', objectFit: 'contain' }} />
+        <div className="auth-card__brand">
+          <img src="/logo-nobg.png" alt="Yourz Gift" />
         </div>
-          <h1 className="page-title">Registration closed</h1>
-          <p className="page-subtitle">New accounts cannot be created right now.</p>
-          <ErrorBanner message={statusError || 'Public registration is currently disabled.'} />
-          <Link className="button button--primary" to="/login" style={{ width: '100%' }}>Back to login</Link>
+          <h1 className="page-title">Sign-up is closed</h1>
+          <p className="page-subtitle">You can’t create a new account right now.</p>
+          <ErrorBanner message={statusError || 'Sign-up is currently unavailable.'} />
+          <Link className="button button--primary" to="/login" style={{ width: '100%' }}>Sign in</Link>
         </section>
       </main>
     )
@@ -212,13 +215,13 @@ const Register = () => {
   if (otpStep) {
     return (
       <main className="auth-page auth-page-otp">
+        <FloatingStickers variant="auth" />
         <section className="auth-card otp-card">
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '24px' }}>
-          <img src="/logo-nobg.png" alt="Yourz Gift" style={{ width: '56px', height: '56px', objectFit: 'contain' }} />
+        <div className="auth-card__brand">
+          <img src="/logo-nobg.png" alt="Yourz Gift" />
         </div>
-          <p className="meta" style={{ marginTop: 0, marginBottom: '8px' }}>Email verification</p>
           <h1 className="page-title">Check your email</h1>
-          <p className="page-subtitle">Enter the 6 digit OTP code sent to {form.email}.</p>
+          <p className="page-subtitle">Enter the 6-digit code we sent to {form.email}.</p>
           <ErrorBanner message={error || auth.error} />
           <form className="form" onSubmit={submit}>
             <div className="otp-box">
@@ -237,7 +240,7 @@ const Register = () => {
               </FormField>
               <div className="actions">
                 <button className="button button--ghost button--compact" disabled={cooldown > 0} onClick={resendOTP} type="button">
-                  {cooldown > 0 ? `Resend ${cooldown}s` : 'Resend OTP'}
+                  {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend code'}
                 </button>
                 <button className="button button--ghost button--compact" onClick={backToDetails} type="button">
                   Change email
@@ -245,7 +248,7 @@ const Register = () => {
               </div>
             </div>
             <TurnstileWidget action="auth" onError={setError} onToken={setTurnstileToken} resetKey={turnstileResetKey} />
-            <Button isLoading={submitting} type="submit">Verify and register</Button>
+            <Button isLoading={submitting} type="submit">Verify and create account</Button>
           </form>
         </section>
       </main>
@@ -254,12 +257,13 @@ const Register = () => {
 
   return (
     <main className="auth-page">
+      <FloatingStickers variant="auth" />
       <section className="auth-card">
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '24px' }}>
-          <img src="/logo-nobg.png" alt="Yourz Gift" style={{ width: '56px', height: '56px', objectFit: 'contain' }} />
+        <div className="auth-card__brand">
+          <img src="/logo-nobg.png" alt="Yourz Gift" />
         </div>
         <h1 className="page-title">Create account</h1>
-        <p className="page-subtitle">Start a reusable gift list for any occasion.</p>
+        <p className="page-subtitle">Keep the gifts you’re wishing for in one place.</p>
         <ErrorBanner message={error || auth.error || googleError} />
         <form className="form" onSubmit={submit}>
           {googleClientId ? (
@@ -272,10 +276,10 @@ const Register = () => {
             />
           ) : null}
           <FormField label="Name">
-            <input className="input" name="name" onChange={update} placeholder="Edho" required value={form.name} />
+            <input className="input" name="name" onChange={update} placeholder="Your name" required value={form.name} />
           </FormField>
           <FormField label="Email">
-            <input className="input" name="email" onChange={update} placeholder="wew@example.com" required type="email" value={form.email} />
+            <input className="input" name="email" onChange={update} placeholder="you@example.com" required type="email" value={form.email} />
           </FormField>
           <FormField label="Phone">
             <input className="input" name="phone" onChange={update} placeholder="628123456789" required value={form.phone} />
@@ -300,7 +304,7 @@ const Register = () => {
               <div className="password-requirements">
                 {passwordRequirements.map(([key, label]) => (
                   <span className={passwordValidation[key] ? 'valid' : ''} key={key}>
-                    <span aria-hidden="true">{passwordValidation[key] ? '✓' : '○'}</span>
+                    <span aria-hidden="true">{passwordValidation[key] ? <Check size={13} /> : <Circle size={12} />}</span>
                     {label}
                   </span>
                 ))}
@@ -318,12 +322,12 @@ const Register = () => {
           </div>
           {form.confirm_password ? (
             <div className={`password-match-note ${passwordsMatch ? 'valid' : ''}`}>
-              <span aria-hidden="true">{passwordsMatch ? '✓' : '!'}</span>
+              <span aria-hidden="true">{passwordsMatch ? <Check size={13} /> : <Circle size={12} />}</span>
               {passwordsMatch ? 'Passwords match' : 'Passwords do not match'}
             </div>
           ) : null}
           <TurnstileWidget action="auth" onError={setError} onToken={setTurnstileToken} resetKey={turnstileResetKey} />
-          <Button isLoading={submitting} type="submit">{otpEnabled ? 'Send OTP' : 'Register'}</Button>
+          <Button isLoading={submitting} type="submit">{otpEnabled ? 'Send code' : 'Create account'}</Button>
         </form>
         <p className="meta">Already registered? <Link to="/login">Sign in</Link>.</p>
       </section>

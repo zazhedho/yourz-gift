@@ -68,7 +68,7 @@ const GiftReceived = () => {
       ))
       setRows(nextRows)
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to load received gifts'))
+      setError(getErrorMessage(err, 'We couldn’t load your gifts. Try again.'))
     } finally {
       setLoading(false)
     }
@@ -93,7 +93,7 @@ const GiftReceived = () => {
       await Promise.all(unthanked.map((reservation) => giftService.markReservationThanked(reservation.id)))
       await load()
     } catch (err) {
-      setError(getErrorMessage(err, 'Failed to mark gift thanked'))
+      setError(getErrorMessage(err, 'We couldn’t save your thank-you. Try again.'))
     }
   }
 
@@ -104,7 +104,7 @@ const GiftReceived = () => {
     <section className="received-page">
       <header className="received-page__header">
         <h1>Gifts you've received</h1>
-        <p>The items which have been reserved on your lists. Why not say thank you?</p>
+        <p>Here are the gifts reserved from your lists. A quick thank-you goes a long way.</p>
       </header>
 
       <div className="received-page__mode" role="tablist" aria-label="Gift status">
@@ -114,7 +114,7 @@ const GiftReceived = () => {
 
       <div className="received-page__filters" role="tablist" aria-label="Thank status">
         <button className={thankFilter === 'all' ? 'is-active' : ''} onClick={() => setThankFilter('all')} type="button">All</button>
-        <button className={thankFilter === 'to_thank' ? 'is-active' : ''} onClick={() => setThankFilter('to_thank')} type="button">To Thank</button>
+        <button className={thankFilter === 'to_thank' ? 'is-active' : ''} onClick={() => setThankFilter('to_thank')} type="button">To thank</button>
         <button className={thankFilter === 'thanked' ? 'is-active' : ''} onClick={() => setThankFilter('thanked')} type="button">Thanked</button>
       </div>
 
@@ -153,8 +153,10 @@ const GiftReceived = () => {
                     </div>
                     <div className="gift-detail-item__text">
                       <h2>{row.item.name}</h2>
-                      <div className="gift-detail-item__price">
-                        {formatPrice(row.item)}
+                      <div className="sticker-labels sticker-labels--item">
+                        {formatPrice(row.item) ? <span>{formatPrice(row.item)}</span> : null}
+                        <span>Qty {row.item.quantity ?? 1}</span>
+                        <span>Priority {Number(row.item.priority || 0) + 1}</span>
                       </div>
                       <p>{row.item.description || row.item.name}</p>
                       {row.item.product_url ? (
@@ -170,14 +172,14 @@ const GiftReceived = () => {
                       {row.reservations.map((reservation) => (
                         <div className="received-page__reservation" key={reservation.id}>
                           <span>{reservationDisplayName(reservation)}</span>
-                          <small>{reservation.guest_email || 'No email'} &bull; Qty {reservation.quantity}</small>
+                          <small>{reservation.guest_email || 'Email not shared'} &bull; Qty {reservation.quantity}</small>
                         </div>
                       ))}
                     </div>
                   </div>
                 </div>
                 <div className="gift-detail-item__footer">
-                  <span className="received-page__thank-copy">{thanked ? 'Thanks recorded for this item' : 'Remember to thank the contributor'}</span>
+                  <span className="received-page__thank-copy">{thanked ? 'You’ve thanked everyone for this gift' : 'Remember to thank everyone who helped'}</span>
                   <button className="text-green" disabled={thanked} onClick={() => markThanked(row)} type="button">
                     {thanked ? <><CheckCircle2 size={15} /> Thanked</> : 'Mark thanked'}
                   </button>
