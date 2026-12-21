@@ -100,9 +100,12 @@ func (r *GiftItemRepo) GetAll(ctx context.Context, params filter.BaseParams) ([]
 	})
 }
 
-func (r *GiftItemRepo) GetItemsByList(ctx context.Context, listId string, includeArchived bool) ([]domaingift.GiftItem, error) {
+func (r *GiftItemRepo) GetItemsByList(ctx context.Context, listId string, includeArchived, includeInactive bool) ([]domaingift.GiftItem, error) {
 	var items []domaingift.GiftItem
-	q := r.DB.WithContext(ctx).Where("list_id = ? AND is_active = ?", listId, true)
+	q := r.DB.WithContext(ctx).Where("list_id = ?", listId)
+	if !includeInactive {
+		q = q.Where("is_active = ?", true)
+	}
 	if !includeArchived {
 		q = q.Where("is_archived = ?", false)
 	}

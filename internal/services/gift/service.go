@@ -176,7 +176,7 @@ func (s *GiftService) GetOwnerItems(ctx context.Context, ownerId, listId string,
 	if _, err := s.GetOwnerList(ctx, ownerId, listId); err != nil {
 		return nil, err
 	}
-	return s.buildItemResponses(ctx, listId, includeArchived)
+	return s.buildItemResponses(ctx, listId, includeArchived, true)
 }
 
 func (s *GiftService) UpdateItem(ctx context.Context, ownerId, itemId string, req dto.GiftItemUpdate) (domaingift.GiftItem, error) {
@@ -380,7 +380,7 @@ func (s *GiftService) GetPublicList(ctx context.Context, shareCode string) (dto.
 		}
 		ownerName = owner.Name
 	}
-	items, err := s.buildItemResponses(ctx, list.Id, false)
+	items, err := s.buildItemResponses(ctx, list.Id, false, false)
 	if err != nil {
 		return dto.GiftListPublicResponse{}, err
 	}
@@ -414,7 +414,7 @@ func (s *GiftService) GetPublicItems(ctx context.Context, shareCode string) ([]d
 	if err != nil {
 		return nil, err
 	}
-	return s.buildItemResponses(ctx, list.Id, false)
+	return s.buildItemResponses(ctx, list.Id, false, false)
 }
 
 func (s *GiftService) CreatePublicReservation(ctx context.Context, shareCode, itemId string, req dto.GiftReservationCreate) (domaingift.GiftReservation, error) {
@@ -501,8 +501,9 @@ func (s *GiftService) getOwnerItem(ctx context.Context, ownerId, itemId string) 
 	return item, nil
 }
 
-func (s *GiftService) buildItemResponses(ctx context.Context, listId string, includeArchived bool) ([]dto.GiftItemPublicResponse, error) {
-	items, err := s.ItemRepo.GetItemsByList(ctx, listId, includeArchived)
+// ownerView also returns inactive (hidden) items, so owners can still find and edit them.
+func (s *GiftService) buildItemResponses(ctx context.Context, listId string, includeArchived, ownerView bool) ([]dto.GiftItemPublicResponse, error) {
+	items, err := s.ItemRepo.GetItemsByList(ctx, listId, includeArchived, ownerView)
 	if err != nil {
 		return nil, err
 	}
@@ -536,6 +537,7 @@ func (s *GiftService) buildItemResponses(ctx context.Context, listId string, inc
 			CreatedAt:         item.CreatedAt,
 			CanReserve:        remaining > 0 && item.IsActive && !item.IsArchived,
 			IsReserved:        remaining == 0,
+			IsActive:          item.IsActive,
 			IsArchived:        item.IsArchived,
 		})
 	}

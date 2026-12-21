@@ -4922,7 +4922,7 @@ body:has(.gift-detail-actionbar) .gift-detail-scroll-up {
 .gift-visibility-options {
   display: grid;
   gap: 10px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .gift-visibility-option {

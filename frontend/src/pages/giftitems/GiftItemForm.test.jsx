@@ -96,4 +96,24 @@ describe('GiftItemForm', () => {
       is_archived: false,
     })))
   })
+
+  it('opens a hidden gift with Hidden selected and can show it again', async () => {
+    const user = userEvent.setup()
+    giftService.updateItem.mockResolvedValue({})
+    const item = { id: 'item-2', list_id: 'list-1', name: 'Secret gift', quantity: 1, quantity_remaining: 1, is_active: false, is_archived: false }
+    render(
+      <MemoryRouter initialEntries={[{ pathname: '/items/item-2/edit', state: { item } }]}>
+        <Routes>
+          <Route path="/items/:itemId/edit" element={<GiftItemForm />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole('radio', { name: /^hidden/i })).toBeChecked()
+    expect(screen.getByText('Hidden gifts stay on your list, out of guest view.')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('radio', { name: /shown to guests/i }))
+    await user.click(screen.getByRole('button', { name: 'Save changes' }))
+    await waitFor(() => expect(giftService.updateItem).toHaveBeenCalledWith('item-2', expect.objectContaining({ is_active: true, is_archived: false })))
+  })
 })

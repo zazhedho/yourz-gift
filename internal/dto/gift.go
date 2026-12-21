@@ -117,5 +117,6 @@ type GiftItemPublicResponse struct {
 	CreatedAt         time.Time `json:"created_at"`
 	CanReserve        bool      `json:"can_reserve"`
 	IsReserved        bool      `json:"is_reserved"`
+	IsActive          bool      `json:"is_active"`
 	IsArchived        bool      `json:"is_archived"`
 }

@@ -29,7 +29,7 @@ func TestBuildItemResponsesCalculatesRemaining(t *testing.T) {
 	}
 	svc := NewGiftService(fakeGiftListRepo{fake}, fakeGiftItemRepo{fake}, fakeGiftReservationRepo{fake}, nil, nil)
 
-	got, err := svc.buildItemResponses(context.Background(), "list-1", false)
+	got, err := svc.buildItemResponses(context.Background(), "list-1", false, false)
 	if err != nil {
 		t.Fatalf("buildItemResponses error = %v", err)
 	}
@@ -61,7 +61,7 @@ func TestBuildItemResponsesIncludesArchiveState(t *testing.T) {
 	}
 	svc := NewGiftService(fakeGiftListRepo{fake}, fakeGiftItemRepo{fake}, fakeGiftReservationRepo{fake}, nil, nil)
 
-	got, err := svc.buildItemResponses(context.Background(), "list-1", true)
+	got, err := svc.buildItemResponses(context.Background(), "list-1", true, true)
 	if err != nil {
 		t.Fatalf("buildItemResponses error = %v", err)
 	}
@@ -364,7 +364,7 @@ func (f fakeGiftItemRepo) GetAll(context.Context, filter.BaseParams) ([]domaingi
 func (f fakeGiftItemRepo) Update(context.Context, domaingift.GiftItem) error { return nil }
 func (f fakeGiftItemRepo) Delete(context.Context, string) error              { return nil }
 func (f fakeGiftItemRepo) SoftDelete(context.Context, string, string) error  { return nil }
-func (f fakeGiftItemRepo) GetItemsByList(context.Context, string, bool) ([]domaingift.GiftItem, error) {
+func (f fakeGiftItemRepo) GetItemsByList(context.Context, string, bool, bool) ([]domaingift.GiftItem, error) {
 	return f.items, nil
 }
 func (f fakeGiftItemRepo) ReorderItems(context.Context, string, []dto.GiftItemPriority) error {

@@ -301,7 +301,7 @@ const GiftListDetail = () => {
                   <div className="gift-detail-item__status-text">
                     <CheckCircle2 size={16} /> 
                     <span>
-                      You have {itemReservations.length} active reservation{itemReservations.length === 1 ? '' : 's'} &bull; {receivedInFull ? 'Item received in full' : `${Math.max(Number(item.quantity_remaining ?? item.quantity ?? 0), 0)} still available`}
+                      {item.is_active === false ? <>Hidden from guests &bull; </> : null}You have {itemReservations.length} active reservation{itemReservations.length === 1 ? '' : 's'} &bull; {receivedInFull ? 'Item received in full' : `${Math.max(Number(item.quantity_remaining ?? item.quantity ?? 0), 0)} still available`}
                     </span>
                   </div>
                   {item.is_archived ? (
